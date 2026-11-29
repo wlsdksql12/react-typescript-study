@@ -13,6 +13,7 @@ import QueryPostListPractice from "./component/practice/QueryPostListPractice";
 import QueryPostCreatePractice from "./component/practice/QueryPostCreatePractice";
 import QueryPostManagerPractice from "./component/practice/QueryPostManagerPractice";
 import QueryPostPaginationPractice from "./component/practice/QueryPostPaginationPractice";
+import QueryPaginationReviewPractice from "./component/practice/QueryPaginationReviewPractice";
 
 function Home() {
   return (
@@ -142,6 +143,15 @@ function App() {
         >
           게시글 목록(페이지네이션)
         </NavLink>
+        <NavLink
+          to="query-pagination2"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          Query 페이지네이션 복습 실습
+        </NavLink>
       </nav>
 
       <Routes>
@@ -186,6 +196,10 @@ function App() {
         <Route
           path="/query-pagination"
           element={<QueryPostPaginationPractice />}
+        />
+        <Route
+          path="/query-pagination2"
+          element={<QueryPaginationReviewPractice />}
         />
 
         <Route path="*" element={<NotFound />} />
