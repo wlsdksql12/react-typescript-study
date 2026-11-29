@@ -14,6 +14,7 @@ import QueryPostCreatePractice from "./component/practice/QueryPostCreatePractic
 import QueryPostManagerPractice from "./component/practice/QueryPostManagerPractice";
 import QueryPostPaginationPractice from "./component/practice/QueryPostPaginationPractice";
 import QueryPaginationReviewPractice from "./component/practice/QueryPaginationReviewPractice";
+import QueryPostLookupPractice from "./component/practice/QueryPostLookupPractice";
 
 function Home() {
   return (
@@ -45,7 +46,6 @@ function NotFound() {
 }
 
 function App() {
-  // const { postList } = usePostList();
   const { postList, status, addPost, updatePostTitle, removePost } =
     usePostList();
   const [newPostId, setNewPostId] = useState(1001);
@@ -152,6 +152,15 @@ function App() {
         >
           Query 페이지네이션 복습 실습
         </NavLink>
+        <NavLink
+          to="query-lookup"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          게시글 ID로 조회하기
+        </NavLink>
       </nav>
 
       <Routes>
@@ -201,6 +210,7 @@ function App() {
           path="/query-pagination2"
           element={<QueryPaginationReviewPractice />}
         />
+        <Route path="/query-lookup" element={<QueryPostLookupPractice />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
