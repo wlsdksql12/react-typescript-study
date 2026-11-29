@@ -1,5 +1,7 @@
 import { useReducer } from "react";
 import usePaginatedPosts from "./usePaginatedPosts";
+import { faAngleLeft, faAngleRight } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 type CounterState = {
   count: number;
@@ -35,9 +37,9 @@ export default function QueryPostPaginationPractice() {
       ) : (
         paginatedPosts.data.map((prev) => (
           <div key={prev.id} className="border box-border rounded-md mb-2">
-            <div className="flex justify-between p-1">
+            <div className="flex flex-col min-w-0 wrap-anywhere shrink-0 p-2 gap-2 sm:flex-row sm:justify-between">
               <span className="font-semibold">{prev.title}</span>
-              <span className="text-sm">ID: {prev.id}</span>
+              <span className="text-sm whitespace-nowrap">ID: {prev.id}</span>
             </div>
             <p className="p-1">{prev.body}</p>
           </div>
@@ -49,13 +51,18 @@ export default function QueryPostPaginationPractice() {
       <div className="flex justify-center items-center gap-1.5">
         <button
           onClick={() => dispatch({ type: "decrement" })}
+          className="border box-border rounded-md px-3 py-2 enabled:text-white enabled:bg-blue-600 enabled:hover:cursor-pointer
+          focus-visible:outline-2 focus-visible:outline-offset-2"
           disabled={state.count === 1}
         >
+          <FontAwesomeIcon icon={faAngleLeft} size="lg" />
           이전
         </button>
         <span>{state?.count} / 3</span>
         <button
           onClick={() => dispatch({ type: "increment" })}
+          className="border box-border rounded-md px-3 py-2 enabled:text-white enabled:bg-blue-600 enabled:hover:cursor-pointer
+          focus-visible:outline-2 focus-visible:outline-offset-2"
           disabled={
             state.count === 3 ||
             paginatedPosts.isPending ||
@@ -63,6 +70,7 @@ export default function QueryPostPaginationPractice() {
           }
         >
           다음
+          <FontAwesomeIcon icon={faAngleRight} size="lg" />
         </button>
       </div>
     </div>
