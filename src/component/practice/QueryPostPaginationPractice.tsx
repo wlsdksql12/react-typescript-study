@@ -37,9 +37,13 @@ export default function QueryPostPaginationPractice() {
       ) : (
         paginatedPosts.data.map((prev) => (
           <div key={prev.id} className="border box-border rounded-md mb-2">
-            <div className="flex flex-col min-w-0 wrap-anywhere shrink-0 p-2 gap-2 sm:flex-row sm:justify-between">
-              <span className="font-semibold">{prev.title}</span>
-              <span className="text-sm whitespace-nowrap">ID: {prev.id}</span>
+            <div className="flex flex-col p-2 gap-2 sm:flex-row sm:justify-between">
+              <span className="font-semibold wrap-anywhere min-w-0">
+                {prev.title}
+              </span>
+              <span className="text-sm whitespace-nowrap shrink-0">
+                ID: {prev.id}
+              </span>
             </div>
             <p className="p-1">{prev.body}</p>
           </div>
