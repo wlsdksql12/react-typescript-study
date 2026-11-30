@@ -34,17 +34,6 @@ export default function QueryPostListPractice() {
       {
         onSuccess: () => {
           console.log("요청 성공");
-
-          queryClient.setQueryData<Post>(
-            ["posts", String(editState.id)],
-            (oldposts) => {
-              console.log(oldposts, editState.id);
-              if (!oldposts) return oldposts;
-
-              return { ...oldposts, title: editState.title };
-            },
-          );
-
           setEditState({ title: "", id: null });
         },
       },

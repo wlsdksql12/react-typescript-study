@@ -21,6 +21,16 @@ export default function useUpdatePost() {
             : prev,
         );
       });
+
+      queryClient.setQueryData<Post>(
+        ["posts", String(variables.id)],
+        (oldposts) => {
+          console.log(oldposts, variables.id);
+          if (!oldposts) return oldposts;
+
+          return { ...oldposts, title: variables.title.trim() };
+        },
+      );
     },
     onError: () => {
       console.log("요청 실패");
