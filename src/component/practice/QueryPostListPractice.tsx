@@ -40,7 +40,7 @@ export default function QueryPostListPractice() {
   const handleDelete = (id: number) => {
     delMutation.mutate(id);
   };
-  console.log(post.data);
+
   return (
     <>
       <div className="border box-border rounded-md w-full max-w-3xl p-4">
