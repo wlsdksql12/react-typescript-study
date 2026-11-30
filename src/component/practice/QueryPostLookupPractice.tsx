@@ -12,8 +12,8 @@ export default function QueryPostLookupPractice() {
     queryKey: ["posts", id.selectId],
     staleTime: 120_000,
     gcTime: 180_000,
-    // refetchOnWindowFocus: false,
-    // retry: false,
+    refetchOnWindowFocus: false,
+    retry: false,
     enabled: state,
     queryFn: async ({ signal }) => {
       const response = await fetch(
@@ -89,29 +89,27 @@ export default function QueryPostLookupPractice() {
           게시글을 불러오지 못했습니다.
         </p>
       ) : (
-        <>
-          <div className="border box-border rounded-md mb-2">
-            <div className="flex justify-between p-2">
-              <span className="min-w-0 wrap-anywhere font-semibold">
-                {post.data.title}
-              </span>
-              <span className="shrink-0 whitespace-nowrap text-sm">
-                ID: {post.data.id}
-              </span>
-            </div>
-            <p className="p-2 wrap-anywhere">{post.data.body}</p>
+        <div className="border box-border rounded-md mb-2">
+          <div className="flex justify-between p-2">
+            <span className="min-w-0 wrap-anywhere font-semibold">
+              {post.data.title}
+            </span>
+            <span className="shrink-0 whitespace-nowrap text-sm">
+              ID: {post.data.id}
+            </span>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              post.refetch();
-            }}
-            className="flex justify-self-end px-3 py-2 rounded-md border box-border enabled:hover:cursor-pointer"
-            disabled={post.isFetching}
-          >
-            {post.isFetching ? "새로고침 중..." : "다시 조회"}
-          </button>
-        </>
+          <p className="p-2 wrap-anywhere">{post.data.body}</p>
+        </div>
+      )}
+      {state && (
+        <button
+          type="button"
+          onClick={() => post.refetch()}
+          disabled={post.isFetching}
+          className="flex justify-self-end px-3 py-2 rounded-md border box-border enabled:hover:cursor-pointer"
+        >
+          {post.isFetching ? "새로고침 중..." : "다시 조회"}
+        </button>
       )}
     </div>
   );
