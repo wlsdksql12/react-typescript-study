@@ -23,7 +23,7 @@ export default function useUpdatePost() {
       });
 
       queryClient.setQueryData<Post>(
-        ["posts", String(variables.id)],
+        ["posts", "detail", String(variables.id)],
         (oldposts) => {
           console.log(oldposts, variables.id);
           if (!oldposts) return oldposts;

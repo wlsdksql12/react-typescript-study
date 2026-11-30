@@ -28,7 +28,7 @@ function isArray(data: unknown): data is Post[] {
 export default function QueryPaginationReviewPractice() {
   const [pageNumber, setPageNumber] = useState(1);
   const post = useQuery({
-    queryKey: ["posts", pageNumber],
+    queryKey: ["posts", "page", pageNumber],
     staleTime: 120_000,
     gcTime: 180_000,
     refetchOnWindowFocus: false,

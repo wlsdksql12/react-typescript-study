@@ -2,11 +2,8 @@ import { useState } from "react";
 import usePostQuery from "./usePostQuery";
 import useUpdatePost from "./useUpdatePost";
 import useDeletePost from "./useDeletePost";
-import { useQueryClient } from "@tanstack/react-query";
-import type { Post } from "./post.type";
 
 export default function QueryPostListPractice() {
-  const queryClient = useQueryClient();
   const [editState, setEditState] = useState<{
     title: string;
     id: number | null;

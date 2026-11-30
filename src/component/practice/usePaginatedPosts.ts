@@ -3,7 +3,7 @@ import { fetchGetPaginatedPost } from "./postApi";
 
 export default function usePaginatedPosts(page: number) {
   const paginatedPosts = useQuery({
-    queryKey: ["posts", page],
+    queryKey: ["posts", "page", page],
     staleTime: 120_000,
     gcTime: 180_000,
     refetchOnWindowFocus: false,

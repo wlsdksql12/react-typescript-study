@@ -9,7 +9,7 @@ export default function QueryPostLookupPractice() {
   });
   const [state, setState] = useState(false);
   const post = useQuery({
-    queryKey: ["posts", id.selectId],
+    queryKey: ["posts", "detail", id.selectId],
     staleTime: 120_000,
     gcTime: 180_000,
     refetchOnWindowFocus: false,
