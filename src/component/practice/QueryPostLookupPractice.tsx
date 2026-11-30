@@ -69,7 +69,7 @@ export default function QueryPostLookupPractice() {
           className="border box-border rounded-[18px] px-3 py-2 enabled:hover:cursor-pointer"
           disabled={
             id.postId.trim().length === 0 ||
-            Number(id.postId.trim()) < 0 ||
+            Number(id.postId.trim()) < 1 ||
             Number(id.postId.trim()) > 100
           }
         >
