@@ -2,8 +2,11 @@ import { useState } from "react";
 import usePostQuery from "./usePostQuery";
 import useUpdatePost from "./useUpdatePost";
 import useDeletePost from "./useDeletePost";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Post } from "./post.type";
 
 export default function QueryPostListPractice() {
+  const queryClient = useQueryClient();
   const [editState, setEditState] = useState<{
     title: string;
     id: number | null;
@@ -31,6 +34,17 @@ export default function QueryPostListPractice() {
       {
         onSuccess: () => {
           console.log("요청 성공");
+
+          queryClient.setQueryData<Post>(
+            ["posts", String(editState.id)],
+            (oldposts) => {
+              console.log(oldposts, editState.id);
+              if (!oldposts) return oldposts;
+
+              return { ...oldposts, title: editState.title };
+            },
+          );
+
           setEditState({ title: "", id: null });
         },
       },
