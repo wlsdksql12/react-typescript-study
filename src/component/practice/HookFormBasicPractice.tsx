@@ -14,7 +14,7 @@ export default function HookFormBasicPractice() {
     setValue,
     reset,
     resetField,
-    formState: { errors },
+    formState: { errors, dirtyFields, isDirty, touchedFields },
   } = useForm<LoginForm>({
     mode: "onSubmit",
     defaultValues: {
@@ -63,7 +63,10 @@ export default function HookFormBasicPractice() {
           <button
             type="button"
             onClick={() =>
-              setValue("email", "test@example.com", { shouldValidate: true })
+              setValue("email", "test@example.com", {
+                shouldValidate: true,
+                shouldDirty: true,
+              })
             }
             className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
             enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -82,7 +85,9 @@ export default function HookFormBasicPractice() {
             type="button"
             onClick={() => resetField("email")}
             className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
-            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2
+            disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
+            disabled={!dirtyFields.email}
           >
             이메일 초기화
           </button>
@@ -120,7 +125,8 @@ export default function HookFormBasicPractice() {
           type="button"
           onClick={() => resetField("password")}
           className="p-2 border box-border rounded-md bg-blue-500 text-white enabled:hover:duration-300 enabled:hover:-translate-y-0.5
-          focus-visible:outline-2 focus-visible:outline-offset-2"
+          focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
+          disabled={!dirtyFields.password}
         >
           비밀번호 초기화
         </button>
@@ -129,7 +135,8 @@ export default function HookFormBasicPractice() {
             type="button"
             onClick={() => reset()}
             className="p-2 mt-2 flex-1 rounded-md border box-border enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-0.5
-             bg-blue-500 text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+             bg-blue-500 text-white focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
+            disabled={!isDirty}
           >
             전체 초기화
           </button>
@@ -142,6 +149,9 @@ export default function HookFormBasicPractice() {
           </button>
         </div>
       </form>
+      <pre>isDirty: {JSON.stringify(isDirty, null, 2)}</pre>
+      <pre>dirtyFields: {JSON.stringify(dirtyFields, null, 2)}</pre>
+      <pre>touchedFields: {JSON.stringify(touchedFields, null, 2)}</pre>
     </div>
   );
 }
