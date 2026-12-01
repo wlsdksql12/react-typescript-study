@@ -17,23 +17,26 @@ export default function HookFormBasicPractice() {
     console.log(data);
   };
   return (
-    <div
-      onSubmit={handleSubmit(onSubmit)}
-      className="border box-border rounded-md w-full max-w-3xl p-4"
-    >
+    <div className="border box-border rounded-md w-full max-w-3xl p-4">
       <header>
         <h4 className="text-center">로그인</h4>
       </header>
       <hr />
-      <form className="flex flex-col gap-1.5">
-        <label className="text-sm">이메일</label>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-1.5">
+        <label className="text-sm" htmlFor="email">
+          이메일
+        </label>
         <input
+          id="email"
           type="email"
           {...register("email")}
           className="p-1.5 border box-border rounded-md"
         />
-        <label className="text-sm">비밀번호</label>
+        <label className="text-sm" htmlFor="password">
+          비밀번호
+        </label>
         <input
+          id="password"
           type="password"
           {...register("password")}
           className="p-1.5 border box-border rounded-md"
