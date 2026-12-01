@@ -50,7 +50,7 @@ export default function QueryPostIntegratedPrevie({
           focus-visible:outline-2 focus-visible:outline-offset-2"
             disabled={post.isFetching}
           >
-            다시 조회
+            {post.isFetching ? "새로고침 중..." : "다시 조회"}
           </button>
         </>
       ) : edit.check ? (
@@ -116,7 +116,7 @@ export default function QueryPostIntegratedPrevie({
           focus-visible:outline-2 focus-visible:outline-offset-2"
             disabled={post.isFetching}
           >
-            다시 조회
+            {post.isFetching ? "새로고침 중..." : "다시 조회"}
           </button>
         </div>
       )}

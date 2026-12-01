@@ -16,6 +16,7 @@ import QueryPostPaginationPractice from "./component/practice/QueryPostPaginatio
 import QueryPaginationReviewPractice from "./component/practice/QueryPaginationReviewPractice";
 import QueryPostLookupPractice from "./component/practice/QueryPostLookupPractice";
 import QueryPostIntegratedPractice from "./component/practice/QueryPostIntegratedPractice";
+import HookFormBasicPractice from "./component/practice/HookFormBasicPractice";
 
 function Home() {
   return (
@@ -171,6 +172,15 @@ function App() {
         >
           게시글 ID로 조회하기
         </NavLink>
+        <NavLink
+          to="form-basic"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          기본 로그인 폼
+        </NavLink>
       </nav>
 
       <Routes>
@@ -222,15 +232,10 @@ function App() {
         />
         <Route path="/query-lookup" element={<QueryPostLookupPractice />} />
         <Route
-          path="query-integrated"
-          element={<QueryPostIntegratedPractice />}
-        />
-        {/* <Route
           path="/query-integrated"
           element={<QueryPostIntegratedPractice />}
-        >
-          <Route index element={<QueryPostIntegratedPrevie />} />
-        </Route> */}
+        />
+        <Route path="/form-basic" element={<HookFormBasicPractice />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
