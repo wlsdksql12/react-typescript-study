@@ -27,7 +27,11 @@ export default function HookFormBasicPractice() {
         <h4 className="text-center">로그인</h4>
       </header>
       <hr />
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-1.5">
+      <form
+        noValidate
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col gap-1.5"
+      >
         <label className="text-sm" htmlFor="email">
           이메일
         </label>
