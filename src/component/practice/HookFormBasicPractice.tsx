@@ -12,6 +12,8 @@ export default function HookFormBasicPractice() {
     watch,
     getValues,
     setValue,
+    reset,
+    resetField,
     formState: { errors },
   } = useForm<LoginForm>({
     mode: "onSubmit",
@@ -27,9 +29,6 @@ export default function HookFormBasicPractice() {
     console.log(data);
   };
 
-  // const handleEmailCheck = () => {
-  //   const email = getvalues();
-  // };
   return (
     <div className="border box-border rounded-md w-full max-w-3xl p-4">
       <header>
@@ -79,6 +78,14 @@ export default function HookFormBasicPractice() {
           >
             이메일 확인
           </button>
+          <button
+            type="button"
+            onClick={() => resetField("email")}
+            className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
+            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            이메일 초기화
+          </button>
         </div>
         <label className="text-sm" htmlFor="password">
           비밀번호
@@ -110,12 +117,30 @@ export default function HookFormBasicPractice() {
           </span>
         ) : null}
         <button
-          type="submit"
-          className="p-2 mt-2 rounded-md border box-border enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-0.5 bg-blue-500 text-white
-          enabled:hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2"
+          type="button"
+          onClick={() => resetField("password")}
+          className="p-2 border box-border rounded-md bg-blue-500 text-white enabled:hover:duration-300 enabled:hover:-translate-y-0.5
+          focus-visible:outline-2 focus-visible:outline-offset-2"
         >
-          로그인
+          비밀번호 초기화
         </button>
+        <div className="flex gap-1.5">
+          <button
+            type="button"
+            onClick={() => reset()}
+            className="p-2 mt-2 flex-1 rounded-md border box-border enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-0.5
+             bg-blue-500 text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            전체 초기화
+          </button>
+          <button
+            type="submit"
+            className="p-2 mt-2 flex-1 rounded-md border box-border enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-0.5
+             bg-blue-500 text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            로그인
+          </button>
+        </div>
       </form>
     </div>
   );
