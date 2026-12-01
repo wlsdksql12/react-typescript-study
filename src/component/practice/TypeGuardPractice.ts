@@ -29,19 +29,6 @@ function getFirstKeyword(data: unknown): string {
   return item ?? "검색어 없음";
 }
 
-export default function TypeGuard() {
-  const a: unknown = ["사과", "바나나", " "];
-  const b: unknown = ["Recat", "TypeScript"];
-  const c: unknown = ["사과", 10];
-  const d: unknown = null;
-  const e: unknown = [];
-
-  const f: unknown = [" ", " React ", "TypeScript"];
-  const g: unknown = ["", " ", "JavaScript"];
-  const h: unknown = [" ", ""];
-  const i: unknown = [];
-  const j: unknown = ["React", 10];
-  const k: unknown = null;
-}
+export default function TypeGuard() {}
 
 TypeGuard();

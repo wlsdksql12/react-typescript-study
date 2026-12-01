@@ -2,15 +2,20 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import type { Post } from "./post.type";
 
-export function useIntegratedUpdatePost() {
+interface PatchMutationProps {
+  id: number;
+  title: string;
+}
+
+export function useIntegratedUpdatePost(id: number) {
   const queryClient = useQueryClient();
   const [edit, setEdit] = useState({
     title: "",
     check: false,
   });
   const mutation = useMutation({
-    mutationKey: ["posts", "detail"],
-    mutationFn: async (id: number) => {
+    mutationKey: ["posts", "detail", id],
+    mutationFn: async ({ id, title }: PatchMutationProps) => {
       const response = await fetch(
         `https://jsonplaceholder.typicode.com/posts/${id}`,
         {
@@ -19,11 +24,10 @@ export function useIntegratedUpdatePost() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            title: edit.title.trim(),
+            title: title,
           }),
         },
       );
-
       if (!response.ok) {
         throw new Error("HTTP 요청 실패");
       }
@@ -35,17 +39,17 @@ export function useIntegratedUpdatePost() {
         if (!oldposts) return oldposts;
 
         return oldposts.map((prev) =>
-          prev.id === variables ? { ...prev, title: edit.title.trim() } : prev,
+          prev.id === variables.id ? { ...prev, title: variables.title } : prev,
         );
       });
 
       queryClient.setQueryData<Post>(
-        ["posts", "detail", variables],
+        ["posts", "detail", variables.id],
         (oldpost) => {
           if (!oldpost) return oldpost;
 
-          return oldpost.id === variables
-            ? { ...oldpost, title: edit.title.trim() }
+          return oldpost.id === variables.id
+            ? { ...oldpost, title: variables.title }
             : oldpost;
         },
       );
@@ -54,6 +58,7 @@ export function useIntegratedUpdatePost() {
     },
     onError: (error) => {
       console.error(error);
+      console.log("실패");
     },
   });
 

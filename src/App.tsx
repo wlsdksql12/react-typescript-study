@@ -16,7 +16,6 @@ import QueryPostPaginationPractice from "./component/practice/QueryPostPaginatio
 import QueryPaginationReviewPractice from "./component/practice/QueryPaginationReviewPractice";
 import QueryPostLookupPractice from "./component/practice/QueryPostLookupPractice";
 import QueryPostIntegratedPractice from "./component/practice/QueryPostIntegratedPractice";
-import QueryPostIntegratedPrevie from "./component/practice/QueryPostIntegratedPreview";
 
 function Home() {
   return (

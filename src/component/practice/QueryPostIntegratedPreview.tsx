@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useIntegratedPostDetail } from "./useIntegratedPostDetail";
 import { useIntegratedUpdatePost } from "./useIntegratedUpdatePost";
 
@@ -9,13 +10,17 @@ export default function QueryPostIntegratedPrevie({
   postId,
 }: QueryPostIntegratedPrevieProps) {
   const { post } = useIntegratedPostDetail(postId);
-  const { edit, setEdit, mutation } = useIntegratedUpdatePost();
+  const { edit, setEdit, mutation } = useIntegratedUpdatePost(postId);
+
+  useEffect(() => {
+    setEdit({ check: false, title: "" });
+  }, [post.data?.id]);
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (post.data === undefined) return;
 
-    mutation.mutate(post.data.id);
+    mutation.mutate({ id: post.data.id, title: edit.title.trim() });
   };
 
   return (
@@ -49,7 +54,10 @@ export default function QueryPostIntegratedPrevie({
           </button>
         </>
       ) : edit.check ? (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-1.5 mt-2.5">
+        <form
+          onSubmit={handleSubmit}
+          className="flex flex-col gap-1.5 mt-2.5 w-full h-full"
+        >
           <label htmlFor="title" className="text-sm">
             수정할 제목
           </label>
@@ -75,11 +83,16 @@ export default function QueryPostIntegratedPrevie({
               type="submit"
               className="px-2 py-1 border box-border rounded-md enabled:hover:cursor-pointer duration-300 enabled:hover:-translate-y-0.5
               focus-visible:outline-2 focus-visible:outline-offset-2"
-              disabled={edit.title.trim().length === 0}
+              disabled={edit.title.trim().length === 0 || mutation.isPending}
             >
-              저장
+              {mutation.isPending ? "저장중..." : "저장"}
             </button>
           </div>
+          {mutation.isError ? (
+            <p className="flex flex-1 justify-center items-center text-red-500">
+              게시글 수정을 실패했습니다.
+            </p>
+          ) : null}
         </form>
       ) : (
         <div className="flex flex-col gap-2 p-2">

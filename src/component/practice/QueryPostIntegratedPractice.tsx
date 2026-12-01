@@ -1,4 +1,3 @@
-import { Outlet } from "react-router";
 import QueryPostIntegratedList from "./QueryPostIntegratedList";
 import QueryPostIntegratedPrevie from "./QueryPostIntegratedPreview";
 import { useState } from "react";
@@ -12,7 +11,6 @@ export default function QueryPostIntegratedPractice() {
       </header>
       <div className="grid grid-cols-1 md:grid-cols-[300px_minmax(0,1fr)] gap-2">
         <QueryPostIntegratedList setPostId={setPostId} />
-        {/* <Outlet /> */}
         <QueryPostIntegratedPrevie postId={postId} />
       </div>
     </div>
