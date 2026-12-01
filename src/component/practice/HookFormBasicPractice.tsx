@@ -9,6 +9,9 @@ export default function HookFormBasicPractice() {
   const {
     register,
     handleSubmit,
+    watch,
+    getValues,
+    setValue,
     formState: { errors },
   } = useForm<LoginForm>({
     mode: "onSubmit",
@@ -18,9 +21,15 @@ export default function HookFormBasicPractice() {
     },
   });
 
+  const password = watch("password");
+
   const onSubmit = (data: LoginForm) => {
     console.log(data);
   };
+
+  // const handleEmailCheck = () => {
+  //   const email = getvalues();
+  // };
   return (
     <div className="border box-border rounded-md w-full max-w-3xl p-4">
       <header>
@@ -51,6 +60,26 @@ export default function HookFormBasicPractice() {
         {errors.email ? (
           <span className="text-sm text-red-500">{errors.email.message}</span>
         ) : null}
+        <div className="flex w-full gap-2.5">
+          <button
+            type="button"
+            onClick={() =>
+              setValue("email", "test@example.com", { shouldValidate: true })
+            }
+            className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
+            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            이메일 자동 입력
+          </button>
+          <button
+            type="button"
+            onClick={() => console.log(getValues("email"))}
+            className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
+            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            이메일 확인
+          </button>
+        </div>
         <label className="text-sm" htmlFor="password">
           비밀번호
         </label>
@@ -67,6 +96,14 @@ export default function HookFormBasicPractice() {
           placeholder="비밀번호를 입력해 주세요."
           className="p-1.5 border box-border rounded-md"
         />
+        <div className="flex justify-between items-center">
+          <span
+            className={`text-[11px] ${password.length < 8 ? "text-red-500" : "text-green-500"}`}
+          >
+            현재 {password.length}글자 입력
+          </span>
+          <span className="text-[11px]">최소 8글자 이상</span>
+        </div>
         {errors.password ? (
           <span className="text-sm text-red-500">
             {errors.password.message}
