@@ -14,9 +14,16 @@ export default function HookFormBasicPractice() {
     setValue,
     reset,
     resetField,
-    formState: { errors, dirtyFields, isDirty, touchedFields },
+    formState: {
+      errors,
+      dirtyFields,
+      isDirty,
+      touchedFields,
+      isValid,
+      isSubmitting,
+    },
   } = useForm<LoginForm>({
-    mode: "onSubmit",
+    mode: "onChange",
     defaultValues: {
       email: "",
       password: "",
@@ -25,10 +32,17 @@ export default function HookFormBasicPractice() {
 
   const password = watch("password");
 
-  const onSubmit = (data: LoginForm) => {
+  const onSubmit = async (data: LoginForm) => {
     console.log(data);
-  };
 
+    await new Promise<void>((resolve) => {
+      setTimeout(() => {
+        resolve();
+        console.log("진행중...");
+      }, 2000);
+    });
+  };
+  console.log(isSubmitting);
   return (
     <div className="border box-border rounded-md w-full max-w-3xl p-4">
       <header>
@@ -55,6 +69,7 @@ export default function HookFormBasicPractice() {
           })}
           placeholder="이메일을 입력해 주세요."
           className="p-1.5 border box-border rounded-md"
+          disabled={isSubmitting}
         />
         {errors.email ? (
           <span className="text-sm text-red-500">{errors.email.message}</span>
@@ -66,10 +81,13 @@ export default function HookFormBasicPractice() {
               setValue("email", "test@example.com", {
                 shouldValidate: true,
                 shouldDirty: true,
+                shouldTouch: true,
               })
             }
             className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
-            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2
+            disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
+            disabled={isSubmitting}
           >
             이메일 자동 입력
           </button>
@@ -77,7 +95,9 @@ export default function HookFormBasicPractice() {
             type="button"
             onClick={() => console.log(getValues("email"))}
             className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
-            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2"
+            enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2
+            disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
+            disabled={isSubmitting}
           >
             이메일 확인
           </button>
@@ -87,7 +107,7 @@ export default function HookFormBasicPractice() {
             className="p-1 flex-1 border box-border rounded-md bg-blue-500 text-white enabled:hover:cursor-pointer
             enabled:hover:duration-300 enabled:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2
             disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
-            disabled={!dirtyFields.email}
+            disabled={!dirtyFields.email || isSubmitting}
           >
             이메일 초기화
           </button>
@@ -107,6 +127,7 @@ export default function HookFormBasicPractice() {
           })}
           placeholder="비밀번호를 입력해 주세요."
           className="p-1.5 border box-border rounded-md"
+          disabled={isSubmitting}
         />
         <div className="flex justify-between items-center">
           <span
@@ -126,7 +147,7 @@ export default function HookFormBasicPractice() {
           onClick={() => resetField("password")}
           className="p-2 border box-border rounded-md bg-blue-500 text-white enabled:hover:duration-300 enabled:hover:-translate-y-0.5
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
-          disabled={!dirtyFields.password}
+          disabled={!dirtyFields.password || isSubmitting}
         >
           비밀번호 초기화
         </button>
@@ -136,22 +157,25 @@ export default function HookFormBasicPractice() {
             onClick={() => reset()}
             className="p-2 mt-2 flex-1 rounded-md border box-border enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-0.5
              bg-blue-500 text-white focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
-            disabled={!isDirty}
+            disabled={!isDirty || isSubmitting}
           >
             전체 초기화
           </button>
           <button
             type="submit"
             className="p-2 mt-2 flex-1 rounded-md border box-border enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-0.5
-             bg-blue-500 text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+             bg-blue-500 text-white focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-gray-400 disabled:text-black disabled:opacity-30"
+            disabled={!isValid || isSubmitting}
           >
-            로그인
+            {isSubmitting ? "로그인중..." : "로그인"}
           </button>
         </div>
       </form>
       <pre>isDirty: {JSON.stringify(isDirty, null, 2)}</pre>
       <pre>dirtyFields: {JSON.stringify(dirtyFields, null, 2)}</pre>
       <pre>touchedFields: {JSON.stringify(touchedFields, null, 2)}</pre>
+      <pre>isValid: {JSON.stringify(isValid, null, 2)}</pre>
+      <pre>isSubmitting: {JSON.stringify(isSubmitting, null, 2)}</pre>
     </div>
   );
 }
