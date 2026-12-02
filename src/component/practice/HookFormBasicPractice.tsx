@@ -69,7 +69,7 @@ export default function HookFormBasicPractice() {
           })}
           placeholder="이메일을 입력해 주세요."
           className="p-1.5 border box-border rounded-md"
-          disabled={isSubmitting}
+          readOnly={isSubmitting}
         />
         {errors.email ? (
           <span className="text-sm text-red-500">{errors.email.message}</span>
@@ -127,7 +127,7 @@ export default function HookFormBasicPractice() {
           })}
           placeholder="비밀번호를 입력해 주세요."
           className="p-1.5 border box-border rounded-md"
-          disabled={isSubmitting}
+          readOnly={isSubmitting}
         />
         <div className="flex justify-between items-center">
           <span

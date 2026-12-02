@@ -17,6 +17,7 @@ import QueryPaginationReviewPractice from "./component/practice/QueryPaginationR
 import QueryPostLookupPractice from "./component/practice/QueryPostLookupPractice";
 import QueryPostIntegratedPractice from "./component/practice/QueryPostIntegratedPractice";
 import HookFormBasicPractice from "./component/practice/HookFormBasicPractice";
+import HookFormControllerPractice from "./component/practice/HookFormControllerPractice";
 
 function Home() {
   return (
@@ -181,6 +182,15 @@ function App() {
         >
           기본 로그인 폼
         </NavLink>
+        <NavLink
+          to="form-controller"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          Controller 게시글 등록 폼
+        </NavLink>
       </nav>
 
       <Routes>
@@ -236,6 +246,10 @@ function App() {
           element={<QueryPostIntegratedPractice />}
         />
         <Route path="/form-basic" element={<HookFormBasicPractice />} />
+        <Route
+          path="/form-controller"
+          element={<HookFormControllerPractice />}
+        />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
