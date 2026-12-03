@@ -46,7 +46,7 @@ export default function ZodBasicPractice() {
     setTestData({
       title: "React 공부",
       body: "오늘부터 Zod를 공부합니다.",
-      userId: "1",
+      userId: 1,
     });
   };
 

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Post, Status } from "./post.type";
 import { fetchGetPost } from "./postApi";
 import { isPostArray } from "./postGuards";
+import { postListResponseSchema } from "./postResponse.schema";
 
 export function usePostList() {
   const [postList, setPostList] = useState<Post[]>([]);
@@ -29,12 +30,18 @@ export function usePostList() {
       try {
         const result = await fetchGetPost(controller.signal);
 
-        if (!isPostArray(result)) {
+        // if (!isPostArray(result)) {
+        //   throw new Error("데이터 타입 검증 실패");
+        // }
+
+        const parsed = postListResponseSchema.safeParse(result);
+
+        if (!parsed.success) {
           throw new Error("데이터 타입 검증 실패");
         }
 
         setStatus("success");
-        setPostList((prev) => [...prev, ...result]);
+        setPostList((prev) => [...prev, ...parsed.data]);
       } catch (error) {
         if (controller.signal.aborted) return;
 
