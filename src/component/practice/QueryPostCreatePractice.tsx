@@ -31,12 +31,14 @@ export default function QueryPostCreatePractice() {
       body: data.body,
     };
 
-    await postMutation.mutateAsync(item, {
-      onSuccess: () => {
-        reset();
-        setNewPostId((prev) => prev + 1);
-      },
-    });
+    try {
+      await postMutation.mutateAsync(item);
+
+      reset();
+      setNewPostId((prev) => prev + 1);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
