@@ -3,16 +3,15 @@ import { useForm } from "react-hook-form";
 import { postCreateSchema, type PostCreateFormData } from "./postCreate.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-interface PostCreateFormPorps {
+interface PostCreateFormProps {
   onCreate: (data: { title: string; body: string }) => Promise<boolean>;
 }
 
-export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
+export default function PostCreateForm({ onCreate }: PostCreateFormProps) {
   const {
     register,
     handleSubmit,
     reset,
-    getValues,
     watch,
     formState: { errors, isValid, isSubmitting },
   } = useForm<PostCreateFormData>({
@@ -20,15 +19,12 @@ export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
     mode: "onChange",
     resolver: zodResolver(postCreateSchema),
   });
-  const [check, setChcek] = useState<boolean | null>(null);
+  const [check, setCheck] = useState<boolean | null>(null);
 
-  const onSubmit = async () => {
-    const data = getValues();
-    console.log(data);
-
-    setChcek(null);
+  const onSubmit = async (data: PostCreateFormData) => {
+    setCheck(null);
     const result = await onCreate(data);
-    setChcek(result);
+    setCheck(result);
 
     if (result === true) {
       reset();
@@ -37,7 +33,7 @@ export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
 
   const handleClear = () => {
     reset();
-    setChcek(null);
+    setCheck(null);
   };
 
   return (
@@ -55,6 +51,7 @@ export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
           {...register("title")}
           className="p-1 rounded-sm border box-border"
           placeholder="게시글 제목을 입력하세요."
+          readOnly={isSubmitting}
         />
         {errors.title ? (
           <span className="text-sm text-red-500">{errors.title.message}</span>
@@ -69,6 +66,7 @@ export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
           {...register("body")}
           className="p-1 rounded-sm border box-border resize-none h-16"
           placeholder="게시글 내용을 입력하세요."
+          readOnly={isSubmitting}
         />
         {errors.body ? (
           <span className="text-sm text-red-500">{errors.body.message}</span>
