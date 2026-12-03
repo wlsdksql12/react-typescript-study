@@ -92,9 +92,7 @@ export default function HookFormControllerPractice() {
         <button
           type="submit"
           className="p-2 border box-border rounded-md flex-1 enabled:hover:cursor-pointer"
-          disabled={
-            title.trim().length < 2 || watch("category") === "" || !isValid
-          }
+          disabled={!isValid}
         >
           등록
         </button>

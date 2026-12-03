@@ -18,6 +18,7 @@ import QueryPostLookupPractice from "./component/practice/QueryPostLookupPractic
 import QueryPostIntegratedPractice from "./component/practice/QueryPostIntegratedPractice";
 import HookFormBasicPractice from "./component/practice/HookFormBasicPractice";
 import HookFormControllerPractice from "./component/practice/HookFormControllerPractice";
+import ZodBasicPractice from "./component/practice/ZodBasicPractice";
 
 function Home() {
   return (
@@ -191,6 +192,15 @@ function App() {
         >
           Controller 게시글 등록 폼
         </NavLink>
+        <NavLink
+          to="zod-basic"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          Zod 데이터 검증
+        </NavLink>
       </nav>
 
       <Routes>
@@ -250,6 +260,7 @@ function App() {
           path="/form-controller"
           element={<HookFormControllerPractice />}
         />
+        <Route path="/zod-basic" element={<ZodBasicPractice />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
