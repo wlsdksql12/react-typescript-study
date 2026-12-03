@@ -1,5 +1,10 @@
 import type { CreatePostInput, Post } from "./post.type";
-import { isPost, isPostArray } from "./postGuards";
+import { isPostArray } from "./postGuards";
+import {
+  postListResponseSchema,
+  postResponseSchema,
+  type PostResponse,
+} from "./postResponse.schema";
 
 export async function fetchGetPost(signal: AbortSignal): Promise<unknown> {
   const response = await fetch(
@@ -44,17 +49,21 @@ export async function fetchGetPaginatedPost(
 
 export async function fetchValidatedPosts(
   signal: AbortSignal,
-): Promise<Post[]> {
+): Promise<PostResponse[]> {
   const result = await fetchGetPost(signal);
 
-  if (!isPostArray(result)) {
+  const parsed = postListResponseSchema.safeParse(result);
+
+  if (!parsed.success) {
     throw new Error("게시글 타입 검증 실패");
   }
 
-  return result;
+  return parsed.data;
 }
 
-export async function fetchPostPost(item: CreatePostInput): Promise<Post> {
+export async function fetchPostPost(
+  item: CreatePostInput,
+): Promise<PostResponse> {
   const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
     method: "POST",
     headers: {
@@ -68,12 +77,14 @@ export async function fetchPostPost(item: CreatePostInput): Promise<Post> {
   }
 
   const result: unknown = await response.json();
-  console.log("result", result);
-  if (!isPost(result)) {
+
+  const parsed = postResponseSchema.safeParse(result);
+
+  if (!parsed.success) {
     throw new Error("데이터 타입 검증 실패");
   }
 
-  return result;
+  return parsed.data;
 }
 
 export async function fetchPatchPost(id: number, title: string): Promise<void> {
