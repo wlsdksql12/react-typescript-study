@@ -1,38 +1,50 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { postCreateSchema, type PostCreateFormData } from "./postCreate.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 interface PostCreateFormPorps {
   onCreate: (data: { title: string; body: string }) => Promise<boolean>;
 }
 
 export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
-  const [formState, setFormState] = useState({
-    title: "",
-    body: "",
+  const {
+    register,
+    handleSubmit,
+    reset,
+    getValues,
+    watch,
+    formState: { errors, isValid, isSubmitting },
+  } = useForm<PostCreateFormData>({
+    defaultValues: { title: "", body: "" },
+    mode: "onChange",
+    resolver: zodResolver(postCreateSchema),
   });
   const [check, setChcek] = useState<boolean | null>(null);
-  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const onSubmit = async () => {
+    const data = getValues();
+    console.log(data);
 
     setChcek(null);
-    setLoading(true);
-    const result = await onCreate(formState);
+    const result = await onCreate(data);
     setChcek(result);
 
     if (result === true) {
-      setFormState({ title: "", body: "" });
+      reset();
     }
-    setLoading(false);
   };
 
   const handleClear = () => {
-    setFormState((prev) => ({ ...prev, title: "", body: "" }));
+    reset();
     setChcek(null);
   };
 
   return (
-    <form onSubmit={handleSubmit} className="border box-border rounded-md p-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="border box-border rounded-md p-4"
+    >
       <h4>새 게시글 관리</h4>
       <div className="flex flex-col gap-2 mb-1.5">
         <label htmlFor="title" className="text-[14px]">
@@ -40,13 +52,13 @@ export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
         </label>
         <input
           id="title"
-          value={formState.title}
-          onChange={(e) =>
-            setFormState((prev) => ({ ...prev, title: e.target.value }))
-          }
+          {...register("title")}
           className="p-1 rounded-sm border box-border"
           placeholder="게시글 제목을 입력하세요."
         />
+        {errors.title ? (
+          <span className="text-sm text-red-500">{errors.title.message}</span>
+        ) : null}
       </div>
       <div className="flex flex-col gap-2 mb-1.5">
         <label htmlFor="body" className="text-[14px]">
@@ -54,36 +66,32 @@ export default function PostCreateForm({ onCreate }: PostCreateFormPorps) {
         </label>
         <textarea
           id="body"
-          value={formState.body}
-          onChange={(e) =>
-            setFormState((prev) => ({ ...prev, body: e.target.value }))
-          }
+          {...register("body")}
           className="p-1 rounded-sm border box-border resize-none h-16"
           placeholder="게시글 내용을 입력하세요."
         />
+        {errors.body ? (
+          <span className="text-sm text-red-500">{errors.body.message}</span>
+        ) : null}
       </div>
       <div className="flex justify-self-end items-center gap-1.5">
         <button
           type="button"
+          onClick={handleClear}
           className="rounded-sm border"
           disabled={
-            loading ||
-            (formState.title.trim() === "" && formState.body.trim() === "")
+            (watch("title").length === 0 && watch("body").length === 0) ||
+            isSubmitting
           }
-          onClick={handleClear}
         >
           초기화
         </button>
         <button
           type="submit"
           className="rounded-sm border"
-          disabled={
-            loading ||
-            formState.title.trim() === "" ||
-            formState.body.trim() === ""
-          }
+          disabled={!isValid || isSubmitting}
         >
-          {loading ? "등록중..." : "게시글 등록"}
+          {isSubmitting ? "등록중..." : "게시글 등록"}
         </button>
       </div>
       {check === null ? null : check === false ? (

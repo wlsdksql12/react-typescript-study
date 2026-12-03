@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Post, Status } from "./post.type";
 import { fetchGetPost } from "./postApi";
-import { isPostArray } from "./postGuards";
 import { postListResponseSchema } from "./postResponse.schema";
 
 export function usePostList() {
@@ -29,10 +28,6 @@ export function usePostList() {
     async function getPost() {
       try {
         const result = await fetchGetPost(controller.signal);
-
-        // if (!isPostArray(result)) {
-        //   throw new Error("데이터 타입 검증 실패");
-        // }
 
         const parsed = postListResponseSchema.safeParse(result);
 

@@ -7,3 +7,5 @@ export const postResponseSchema = z.object({
 });
 
 export const postListResponseSchema = z.array(postResponseSchema);
+
+export type PostResponse = z.infer<typeof postResponseSchema>;
