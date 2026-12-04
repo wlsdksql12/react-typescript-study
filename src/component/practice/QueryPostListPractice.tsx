@@ -1,40 +1,54 @@
-import { useState } from "react";
 import usePostQuery from "./usePostQuery";
 import useUpdatePost from "./useUpdatePost";
 import useDeletePost from "./useDeletePost";
+import { useForm } from "react-hook-form";
+import { postEditSchema, type PostEditFormData } from "./postEdit.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 
 export default function QueryPostListPractice() {
-  const [editState, setEditState] = useState<{
-    title: string;
-    id: number | null;
-  }>({
-    title: "",
-    id: null,
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    getValues,
+    formState: { errors, isValid, isDirty, isSubmitting },
+  } = useForm<PostEditFormData>({
+    defaultValues: {
+      title: "",
+      id: null,
+    },
+    mode: "onChange",
+    resolver: zodResolver(postEditSchema),
   });
+  const [titleTrim, setTitleTrim] = useState("");
+
   const { post } = usePostQuery();
   const { patchMutation } = useUpdatePost();
   const { delMutation } = useDeletePost();
 
   const handleEdit = (title: string, id: number) => {
     patchMutation.reset();
-    setEditState({ title: title, id: id });
+    setTitleTrim(title.trim());
+    console.log(titleTrim);
+    reset({ id: id, title: title });
   };
 
   const handleEditCancel = () => {
-    setEditState({ title: "", id: null });
+    reset({ id: null, title: "" });
   };
 
-  const handleEditSave = () => {
-    if (editState.id === null) return;
-    patchMutation.mutate(
-      { title: editState.title, id: editState.id },
-      {
-        onSuccess: () => {
-          console.log("요청 성공");
-          setEditState({ title: "", id: null });
-        },
-      },
-    );
+  const handleEditSave = async (data: PostEditFormData) => {
+    if (data.id === null) return;
+
+    try {
+      await patchMutation.mutateAsync({ title: data.title, id: data.id });
+
+      reset({ title: "", id: null });
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleDelete = (id: number) => {
@@ -60,44 +74,42 @@ export default function QueryPostListPractice() {
         ) : (
           post.data.map((prev) => (
             <div key={prev.id} className="border box-border rounded-md mb-2.5">
-              {editState.id === prev.id ? (
-                <div className="p-2">
+              {watch("id") === prev.id ? (
+                <form onSubmit={handleSubmit(handleEditSave)} className="p-2">
                   <div className="flex flex-col gap-1.5 mb-2 flex-1 min-w-0">
                     <label htmlFor="newBody" className="text-[12px]">
                       게시글 제목
                     </label>
                     <input
                       id="newBody"
-                      value={editState.title}
-                      onChange={(e) =>
-                        setEditState((prev) => ({
-                          ...prev,
-                          title: e.target.value,
-                        }))
-                      }
+                      {...register("title")}
                       placeholder="수정할 제목을 입력해 주세요."
                       className="p-1.5 rounded-lg border box-border"
+                      readOnly={isSubmitting}
                     />
+                    {errors.title ? (
+                      <span className="text-sm text-red-500">
+                        {errors.title.message}
+                      </span>
+                    ) : null}
                   </div>
                   <div className="flex justify-self-end gap-1.5">
                     <button
                       type="button"
                       onClick={handleEditCancel}
                       className="w-12 h-auto rounded-[15px] whitespace-nowrap border box-border p-1 enabled:hover:cursor-pointer"
-                      disabled={
-                        patchMutation.isPending || delMutation.isPending
-                      }
+                      disabled={isSubmitting}
                     >
                       취소
                     </button>
                     <button
-                      type="button"
-                      onClick={handleEditSave}
+                      type="submit"
                       className="w-12 h-auto rounded-[15px] whitespace-nowrap border box-border p-1 enabled:hover:cursor-pointer"
                       disabled={
-                        patchMutation.isPending ||
-                        delMutation.isPending ||
-                        editState.title.trim().length === 0
+                        !isValid ||
+                        isSubmitting ||
+                        !isDirty ||
+                        watch("title").trim() === titleTrim
                       }
                     >
                       저장
@@ -106,7 +118,7 @@ export default function QueryPostListPractice() {
                   {patchMutation.isError ? (
                     <p className="text-red-500">게시글 수정에 실패했습니다.</p>
                   ) : null}
-                </div>
+                </form>
               ) : (
                 <>
                   <div className="flex justify-between items-center p-2">
