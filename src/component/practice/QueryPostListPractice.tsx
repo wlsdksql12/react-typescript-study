@@ -12,7 +12,6 @@ export default function QueryPostListPractice() {
     handleSubmit,
     reset,
     watch,
-    getValues,
     formState: { errors, isValid, isDirty, isSubmitting },
   } = useForm<PostEditFormData>({
     defaultValues: {
@@ -31,7 +30,7 @@ export default function QueryPostListPractice() {
   const handleEdit = (title: string, id: number) => {
     patchMutation.reset();
     setTitleTrim(title.trim());
-    console.log(titleTrim);
+
     reset({ id: id, title: title });
   };
 
@@ -40,7 +39,7 @@ export default function QueryPostListPractice() {
   };
 
   const handleEditSave = async (data: PostEditFormData) => {
-    if (data.id === null) return;
+    if (data.id === null || data.title === titleTrim) return;
 
     try {
       await patchMutation.mutateAsync({ title: data.title, id: data.id });
@@ -98,7 +97,7 @@ export default function QueryPostListPractice() {
                       type="button"
                       onClick={handleEditCancel}
                       className="w-12 h-auto rounded-[15px] whitespace-nowrap border box-border p-1 enabled:hover:cursor-pointer"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || delMutation.isPending}
                     >
                       취소
                     </button>
@@ -109,6 +108,7 @@ export default function QueryPostListPractice() {
                         !isValid ||
                         isSubmitting ||
                         !isDirty ||
+                        delMutation.isPending ||
                         watch("title").trim() === titleTrim
                       }
                     >
@@ -129,7 +129,9 @@ export default function QueryPostListPractice() {
                         onClick={() => handleEdit(prev.title, prev.id)}
                         className="w-12 h-auto rounded-[15px] whitespace-nowrap border box-border p-1 enabled:hover:cursor-pointer"
                         disabled={
-                          patchMutation.isPending || delMutation.isPending
+                          patchMutation.isPending ||
+                          delMutation.isPending ||
+                          isSubmitting
                         }
                       >
                         수정
@@ -139,7 +141,9 @@ export default function QueryPostListPractice() {
                         onClick={() => handleDelete(prev.id)}
                         className="w-12 h-auto rounded-[15px] whitespace-nowrap border box-border p-1 enabled:hover:cursor-pointer"
                         disabled={
-                          patchMutation.isPending || delMutation.isPending
+                          patchMutation.isPending ||
+                          delMutation.isPending ||
+                          isSubmitting
                         }
                       >
                         삭제
