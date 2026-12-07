@@ -4,6 +4,7 @@ import {
   type postReviewData,
 } from "./postReview.schema";
 
+// 게시글 목록 API
 export async function fetchGetPostReview(
   signal: AbortSignal,
 ): Promise<postReviewData[]> {
@@ -27,6 +28,7 @@ export async function fetchGetPostReview(
   return parsed.data;
 }
 
+// 게시글 상세 정보 API
 export async function fetchGetPostDetailReview(id: number) {
   const response = await fetch(
     `https://jsonplaceholder.typicode.com/posts/${id}`,
@@ -42,6 +44,31 @@ export async function fetchGetPostDetailReview(id: number) {
 
   if (!parsed.success) {
     throw new Error("데이터 타입 검증 실패");
+  }
+
+  return parsed.data;
+}
+
+// 게시글 등록 API
+export async function fetchPostReview(item: postReviewData) {
+  const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(item),
+  });
+
+  if (!response.ok) {
+    throw new Error("HTTP POST 요청 실패");
+  }
+
+  const result: unknown = await response.json();
+
+  const parsed = postReviewSchema.safeParse(result);
+
+  if (!parsed.success) {
+    throw new Error("게시글 등록 데이터 검증 실패");
   }
 
   return parsed.data;

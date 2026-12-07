@@ -1,28 +1,68 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
-import PostCreateReview from "./PostCreateReview";
-import PostListReview from "./PostListReview";
 import { Outlet } from "react-router";
+import { usePostCreateReview } from "./usePostCreateReview";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { postReviewSchema, type postReviewData } from "./postReview.schema";
 
 export default function PostReviewPractice() {
-  const { register, handleSubmit, reset } = useForm({
+  const [postId, setPostId] = useState(1001);
+  const { postCreate } = usePostCreateReview();
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isValid, isSubmitting },
+  } = useForm({
     defaultValues: {
+      userId: 1,
+      id: postId,
       title: "",
       body: "",
     },
+    mode: "onChange",
+    resolver: zodResolver(postReviewSchema),
   });
+
+  const onSubmit = async (data: postReviewData) => {
+    console.log("emfddah");
+    const item = {
+      userId: 1,
+      id: postId,
+      title: data.title,
+      body: data.body,
+    };
+
+    try {
+      await postCreate.mutateAsync(item);
+
+      console.log("요청 성공");
+      reset();
+      setPostId((prev) => prev + 1);
+    } catch (error) {
+      console.log("요청 실패");
+      console.error(error);
+    }
+  };
+  console.log(isValid, isSubmitting);
   return (
     <div className="border box-border rounded-md w-full max-w-5xl p-4">
       <header>
         <span className="font-semibold">게시글 관리</span>
       </header>
       <main className="grid grid-cols-1 md:grid-cols-[400px_minmax(0,1fr)] gap-2.5">
-        {/* <PostCreateReview /> */}
         <div className="border box-border rounded-md w-full max-w-5xl p-4">
           <header>
             <span className="font-semibold">새 게시글 등록</span>
           </header>
           <hr />
-          <form>
+          <form
+            onSubmit={handleSubmit(onSubmit, (error) => {
+              console.log(error);
+            })}
+          >
             <div className="flex flex-col">
               <label htmlFor="title">제목</label>
               <input
@@ -30,14 +70,26 @@ export default function PostReviewPractice() {
                 id="title"
                 className="p-2 rounded-2xl border box-border"
                 placeholder="제목을 입력하세요."
+                readOnly={isSubmitting}
               />
+              {errors.title ? (
+                <span className="text-sm text-red-500">
+                  {errors.title.message}
+                </span>
+              ) : null}
               <label htmlFor="body">본문</label>
               <textarea
                 {...register("body")}
                 id="body"
                 className="resize-none p-2 border box-border rounded-md h-24"
                 placeholder="본문을 입력하세요."
+                readOnly={isSubmitting}
               />
+              {errors.body ? (
+                <span className="text-sm text-red-500">
+                  {errors.body.message}
+                </span>
+              ) : null}
             </div>
             <div className="flex gap-1.5 mt-3.5 justify-self-end items-center">
               <button
@@ -45,6 +97,7 @@ export default function PostReviewPractice() {
                 onClick={() => reset()}
                 className="px-2 py-1 border box-border rounded-2xl text-white bg-blue-500 border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#F0F0F0] disabled:text-[#000000] disabled:opacity-30"
+                disabled={isSubmitting}
               >
                 초기화
               </button>
@@ -52,14 +105,14 @@ export default function PostReviewPractice() {
                 type="submit"
                 className="px-2 py-1 border box-border rounded-2xl text-white bg-blue-500 border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#F0F0F0] disabled:text-[#000000] disabled:opacity-30"
+                disabled={!isValid || isSubmitting}
               >
-                등록
+                {isSubmitting ? "등록중..." : "등록"}
               </button>
             </div>
           </form>
         </div>
         <Outlet />
-        {/* <PostListReview /> */}
       </main>
     </div>
   );

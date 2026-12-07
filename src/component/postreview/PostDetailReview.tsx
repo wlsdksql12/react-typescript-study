@@ -16,13 +16,35 @@ export default function PostDetailReview() {
           게시글을 불러오는 중입니다.
         </p>
       ) : post.isError ? (
-        <p className="flex flex-1 w-full h-full justify-center items-center text-center text-red-500">
-          게시글을 불러오지 못했습니다.
-        </p>
+        <>
+          <p className="flex flex-1 w-full h-full justify-center items-center text-center text-red-500">
+            게시글을 불러오지 못했습니다.
+          </p>
+          <Link
+            to="/post-review"
+            type="button"
+            className="px-2 py-1 no-underline text-center border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+          focus-visible: outline-2 focus-visible: outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+          >
+            <FontAwesomeIcon icon={faChevronLeft} />
+            목록으로
+          </Link>
+        </>
       ) : postData === undefined ? (
-        <p className="flex flex-1 w-full h-full justify-center items-center text-center text-red-500">
-          알수없는 이유로 게시글을 불러오지 못했습니다.
-        </p>
+        <>
+          <p className="flex flex-1 w-full h-full justify-center items-center text-center text-red-500">
+            알수없는 이유로 게시글을 불러오지 못했습니다.
+          </p>
+          <Link
+            to="/post-review"
+            type="button"
+            className="px-2 py-1 no-underline text-center border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+          focus-visible: outline-2 focus-visible: outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+          >
+            <FontAwesomeIcon icon={faChevronLeft} />
+            목록으로
+          </Link>
+        </>
       ) : (
         <>
           <div className="flex flex-col gap-2">

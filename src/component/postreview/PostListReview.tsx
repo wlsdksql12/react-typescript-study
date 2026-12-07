@@ -38,7 +38,9 @@ export default function PostListReview() {
           />
           <button
             type="button"
-            className="border box-border rounded-2xl px-2 py-1"
+            onClick={() => setSearchKeyword("")}
+            className="border box-border rounded-2xl px-2 py-1 bg-blue-500 border-blue-600 text-white enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+            focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
           >
             초기화
           </button>
