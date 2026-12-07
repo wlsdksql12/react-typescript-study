@@ -20,8 +20,6 @@ export default function HookFormControllerPractice() {
     mode: "onChange",
   });
 
-  const title = watch("title");
-
   const onSubmit = (data: PostForm) => {
     console.log(data);
   };

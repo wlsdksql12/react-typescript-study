@@ -1,0 +1,48 @@
+import {
+  postListReviewSchema,
+  postReviewSchema,
+  type postReviewData,
+} from "./postReview.schema";
+
+export async function fetchGetPostReview(
+  signal: AbortSignal,
+): Promise<postReviewData[]> {
+  const response = await fetch(
+    "https://jsonplaceholder.typicode.com/posts?_limit=5",
+    { signal },
+  );
+
+  if (!response.ok) {
+    throw new Error("HTTP GET 요청 실패");
+  }
+
+  const result: unknown = await response.json();
+
+  const parsed = postListReviewSchema.safeParse(result);
+
+  if (!parsed.success) {
+    throw new Error("데이터 타입 검증 실패");
+  }
+
+  return parsed.data;
+}
+
+export async function fetchGetPostDetailReview(id: number) {
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/posts/${id}`,
+  );
+
+  if (!response.ok) {
+    throw new Error("HTTP 요청 실패");
+  }
+
+  const result: unknown = await response.json();
+
+  const parsed = postReviewSchema.safeParse(result);
+
+  if (!parsed.success) {
+    throw new Error("데이터 타입 검증 실패");
+  }
+
+  return parsed.data;
+}

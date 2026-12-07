@@ -34,7 +34,7 @@ export default function QueryPostCreatePractice() {
     try {
       await postMutation.mutateAsync(item);
 
-      reset({ title: "test 확인", body: "" });
+      reset();
       setNewPostId((prev) => prev + 1);
     } catch (error) {
       console.error(error);

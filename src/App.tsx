@@ -19,6 +19,9 @@ import QueryPostIntegratedPractice from "./component/practice/QueryPostIntegrate
 import HookFormBasicPractice from "./component/practice/HookFormBasicPractice";
 import HookFormControllerPractice from "./component/practice/HookFormControllerPractice";
 import ZodBasicPractice from "./component/practice/ZodBasicPractice";
+import PostReviewPractice from "./component/postreview/PostReviewPractice";
+import PostListReview from "./component/postreview/PostListReview";
+import PostDetailReview from "./component/postreview/PostDetailReview";
 
 function Home() {
   return (
@@ -201,6 +204,15 @@ function App() {
         >
           Zod 데이터 검증
         </NavLink>
+        <NavLink
+          to="post-review"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          게시글 관리 시스템
+        </NavLink>
       </nav>
 
       <Routes>
@@ -261,6 +273,10 @@ function App() {
           element={<HookFormControllerPractice />}
         />
         <Route path="/zod-basic" element={<ZodBasicPractice />} />
+        <Route path="/post-review" element={<PostReviewPractice />}>
+          <Route index element={<PostListReview />} />
+          <Route path="/post-review:postId" element={<PostDetailReview />} />
+        </Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>
