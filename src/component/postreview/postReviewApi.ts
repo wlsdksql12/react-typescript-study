@@ -94,3 +94,17 @@ export async function fetchPatchReview(data: postEditReviewData) {
 
   return response;
 }
+
+// 게시글 삭제 API
+export async function fetchDeleteReview(id: number) {
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/posts/${id}`,
+    {
+      method: "DELETE",
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("HTTP 요청 실패");
+  }
+}

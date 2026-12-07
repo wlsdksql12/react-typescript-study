@@ -1,16 +1,23 @@
 import { usePostReview } from "./usePostReview";
 import { Link } from "react-router";
 import { useState } from "react";
+import { usePostDeleteReview } from "./usePostDeleteReview";
 
 export default function PostListReview() {
   const [searchKeyword, setSearchKeyword] = useState("");
+
   const { posts } = usePostReview();
+  const { postDelete } = usePostDeleteReview();
+
+  const handleDelete = (id: number) => {
+    postDelete.mutate(id);
+  };
 
   const postListFiltered =
     posts.data !== undefined
-      ? posts.data.filter((prev) => prev.title.includes(searchKeyword))
+      ? posts.data.filter((prev) => prev.title.includes(searchKeyword.trim()))
       : null;
-
+  console.log(posts.isPlaceholderData);
   return (
     <div className="border box-border rounded-md p-4">
       <header className="flex justify-between items-center">
@@ -41,6 +48,7 @@ export default function PostListReview() {
             onClick={() => setSearchKeyword("")}
             className="border box-border rounded-2xl px-2 py-1 bg-blue-500 border-blue-600 text-white enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+            disabled={searchKeyword.length === 0}
           >
             초기화
           </button>
@@ -62,21 +70,28 @@ export default function PostListReview() {
         ) : (
           postListFiltered.map((prev) => (
             <div key={prev.id} className="border box-border rounded-md p-2">
-              <div className="flex justify-between">
+              <div className="flex justify-between items-center">
                 <Link
                   to={`/post-review/${prev.id}`}
                   className="wrap-anywhere text-[15px] font-semibold no-underline"
                 >
                   {prev.title}
                 </Link>
-                <span className="text-sm shrink-0 whitespace-nowrap">
-                  ID: {prev.id}
-                </span>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(prev.id)}
+                  className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+                  focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30 shrink-0 whitespace-nowrap"
+                  disabled={postDelete.isPending}
+                >
+                  {postDelete.isPending ? "삭제중..." : "삭제"}
+                </button>
               </div>
             </div>
           ))
         )}
       </main>
+      {posts.isPlaceholderData ? <p>최신 데이터를 가져오는 중입니다.</p> : null}
     </div>
   );
 }

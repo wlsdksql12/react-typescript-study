@@ -45,7 +45,7 @@ export default function PostReviewPractice() {
       console.error(error);
     }
   };
-  console.log(isValid, isSubmitting);
+
   return (
     <div className="border box-border rounded-md w-full max-w-5xl p-4">
       <header>
