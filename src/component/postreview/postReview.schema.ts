@@ -9,4 +9,11 @@ export const postReviewSchema = z.object({
 
 export const postListReviewSchema = z.array(postReviewSchema);
 
+export const postEditReviewSchema = z.object({
+  title: z.string().trim().min(2, "제목을 2글자 이상 입력해 주세요."),
+  id: z.number(),
+});
+
 export type postReviewData = z.infer<typeof postReviewSchema>;
+
+export type postEditReviewData = z.infer<typeof postEditReviewSchema>;

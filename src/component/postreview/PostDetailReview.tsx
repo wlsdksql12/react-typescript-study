@@ -2,13 +2,49 @@ import { Link, useParams } from "react-router";
 import { usePostDetailReview } from "./usePostDetailReview";
 import { faChevronLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { usePostPatchReview } from "./usePostPatchReview";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  postEditReviewSchema,
+  type postEditReviewData,
+} from "./postReview.schema";
 
 export default function PostDetailReview() {
   const { postId } = useParams();
   const { post } = usePostDetailReview(Number(postId));
+  const { postPatch } = usePostPatchReview(Number(postId));
+  const [editShow, setEditShow] = useState(false);
+  const {
+    register,
+    reset,
+    handleSubmit,
+    formState: { errors, isValid, isSubmitting },
+  } = useForm({
+    defaultValues: {
+      title: "",
+      id: Number(postId),
+    },
+    resolver: zodResolver(postEditReviewSchema),
+    mode: "onChange",
+  });
+
   const postData = post.data;
-  console.log(postId);
-  console.log(post.data);
+
+  const onSubmit = async (data: postEditReviewData) => {
+    console.log(data);
+
+    try {
+      await postPatch.mutateAsync(data);
+
+      reset();
+      setEditShow(false);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <div className="border box-border rounded-md p-4 flex flex-col">
       {post.isPending ? (
@@ -45,6 +81,43 @@ export default function PostDetailReview() {
             목록으로
           </Link>
         </>
+      ) : editShow ? (
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <div className="flex flex-col gap-2 mb-3.5">
+            <label htmlFor="newTitle">수정할 제목</label>
+            <input
+              id="newTitle"
+              {...register("title")}
+              className="p-1.5 rounded-md border box-border"
+              placeholder="수정할 제목을 입력해주세요."
+            />
+            {errors.title ? (
+              <span className="text-sm text-red-500">
+                {errors.title.message}
+              </span>
+            ) : null}
+          </div>
+          <div className="flex gap-2.5 justify-self-end">
+            <button
+              type="button"
+              onClick={() => {
+                reset();
+                setEditShow(false);
+              }}
+              className="px-2 py-1 no-underline border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+          focus-visible: outline-2 focus-visible: outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+            >
+              취소
+            </button>
+            <button
+              type="submit"
+              className="px-2 py-1 no-underline border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+          focus-visible: outline-2 focus-visible: outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+            >
+              수정
+            </button>
+          </div>
+        </form>
       ) : (
         <>
           <div className="flex flex-col gap-2">
@@ -69,6 +142,7 @@ export default function PostDetailReview() {
             <div className="flex gap-2.5">
               <button
                 type="button"
+                onClick={() => setEditShow(true)}
                 className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
           focus-visible: outline-2 focus-visible: outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
               >

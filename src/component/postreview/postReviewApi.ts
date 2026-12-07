@@ -1,6 +1,7 @@
 import {
   postListReviewSchema,
   postReviewSchema,
+  type postEditReviewData,
   type postReviewData,
 } from "./postReview.schema";
 
@@ -72,4 +73,24 @@ export async function fetchPostReview(item: postReviewData) {
   }
 
   return parsed.data;
+}
+
+// 게시글 수정 API
+export async function fetchPatchReview(data: postEditReviewData) {
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/posts/${data.id}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ title: data.title }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("HTTP PATCH 요청 실패");
+  }
+
+  return response;
 }

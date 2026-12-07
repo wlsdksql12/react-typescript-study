@@ -27,7 +27,6 @@ export default function PostReviewPractice() {
   });
 
   const onSubmit = async (data: postReviewData) => {
-    console.log("emfddah");
     const item = {
       userId: 1,
       id: postId,
@@ -97,7 +96,11 @@ export default function PostReviewPractice() {
                 onClick={() => reset()}
                 className="px-2 py-1 border box-border rounded-2xl text-white bg-blue-500 border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#F0F0F0] disabled:text-[#000000] disabled:opacity-30"
-                disabled={isSubmitting}
+                disabled={
+                  isSubmitting ||
+                  (watch("title").trim().length === 0 &&
+                    watch("body").trim().length === 0)
+                }
               >
                 초기화
               </button>
