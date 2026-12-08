@@ -21,7 +21,7 @@ export default function PostDetailReview() {
     reset,
     handleSubmit,
     watch,
-    formState: { errors, isValid, isSubmitting },
+    formState: { errors, isValid, isSubmitting, defaultValues },
   } = useForm({
     defaultValues: {
       title: "",
@@ -50,7 +50,7 @@ export default function PostDetailReview() {
     reset();
     setEditShow(true);
   };
-  console.log(postId);
+  console.log(defaultValues);
   return (
     <div className="border box-border rounded-md p-4 flex flex-col">
       {post.isPending ? (
@@ -122,7 +122,10 @@ export default function PostDetailReview() {
               className="px-2 py-1 no-underline border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
               disabled={
-                !isValid || isSubmitting || watch("title").trim().length === 0
+                !isValid ||
+                isSubmitting ||
+                watch("title").trim().length === 0 ||
+                watch("title").trim() === postData.title.trim()
               }
             >
               {isSubmitting ? "수정중..." : "수정"}
@@ -130,6 +133,10 @@ export default function PostDetailReview() {
           </div>
           {postPatch.isError ? (
             <p className="text-sm text-red-500">게시글 수정에 실패했습니다.</p>
+          ) : watch("title").trim() === postData.title.trim() ? (
+            <p className="text-sm text-red-500">
+              수정할 제목이 현재 제목과 같습니다.
+            </p>
           ) : null}
         </form>
       ) : (
