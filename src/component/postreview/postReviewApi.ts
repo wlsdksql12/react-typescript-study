@@ -1,4 +1,5 @@
 import {
+  postCreateReviewSchema,
   postListReviewSchema,
   postReviewSchema,
   type postEditReviewData,
@@ -66,7 +67,7 @@ export async function fetchPostReview(item: postReviewData) {
 
   const result: unknown = await response.json();
 
-  const parsed = postReviewSchema.safeParse(result);
+  const parsed = postCreateReviewSchema.safeParse(result);
 
   if (!parsed.success) {
     throw new Error("게시글 등록 데이터 검증 실패");

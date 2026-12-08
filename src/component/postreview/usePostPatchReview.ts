@@ -16,7 +16,7 @@ export function usePostPatchReview(id: number) {
       console.log(variables);
 
       queryClient.setQueryData<postReviewData>(
-        ["posts", "detail", id],
+        ["postsReview", "detail", variables.id],
         (oldpost) => {
           if (!oldpost) return oldpost;
 

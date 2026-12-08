@@ -17,23 +17,14 @@ export function usePostDeleteReview(id: number | null) {
         return oldpost.filter((prev) => prev.id !== variables);
       });
 
-      postDetailDelete.mutate(variables);
+      queryClient.removeQueries({
+        queryKey: ["postsReview", "detail", variables],
+        exact: true,
+      });
     },
     onError: (error) => {
       console.log("요청 실패");
       console.error(error);
-    },
-  });
-
-  const postDetailDelete = useMutation({
-    mutationKey: ["postsReview", "detail", id],
-    networkMode: "always",
-    mutationFn: (id: number) => fetchDeleteReview(id),
-    onSuccess: () => {
-      console.log("상세정보 삭제 요청 성공");
-    },
-    onError: () => {
-      console.log("상세정보 삭제 요청 실패");
     },
   });
 

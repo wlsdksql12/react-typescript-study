@@ -4,8 +4,11 @@ import { Outlet } from "react-router";
 import { usePostCreateReview } from "./usePostCreateReview";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { postReviewSchema, type postReviewData } from "./postReview.schema";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function PostReviewPractice() {
+  const queryClient = useQueryClient();
+  const Data = queryClient.getQueryData<postReviewData[]>(["postsReview"]);
   const [postId, setPostId] = useState(1001);
   const { postCreate } = usePostCreateReview();
 
@@ -14,7 +17,7 @@ export default function PostReviewPractice() {
     handleSubmit,
     reset,
     watch,
-    formState: { errors, isValid, isSubmitting, isDirty },
+    formState: { errors, isValid, isSubmitting },
   } = useForm({
     defaultValues: {
       userId: 1,
@@ -43,7 +46,7 @@ export default function PostReviewPractice() {
       console.error(error);
     }
   };
-  console.log(isDirty);
+
   return (
     <div className="border box-border rounded-md w-full max-w-5xl p-4">
       <header>

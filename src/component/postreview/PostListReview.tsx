@@ -69,7 +69,7 @@ export default function PostListReview() {
           <p className="flex flex-1 w-full h-full justify-center items-center text-center text-red-500">
             게시글이 없습니다.
           </p>
-        ) : postListFiltered === null ? (
+        ) : postListFiltered === null || postListFiltered.length === 0 ? (
           <p>조건에 맞는 게시글이 없습니다.</p>
         ) : (
           postListFiltered.map((prev) => (
