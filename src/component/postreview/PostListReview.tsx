@@ -8,7 +8,7 @@ export default function PostListReview() {
   const [postId, setPostId] = useState<number | null>(null);
 
   const { posts } = usePostReview();
-  const { postDelete } = usePostDeleteReview(postId);
+  const { postDelete } = usePostDeleteReview();
 
   const handleDelete = (id: number) => {
     setPostId(id);

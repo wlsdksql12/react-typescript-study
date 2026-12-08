@@ -8,7 +8,6 @@ import { useQueryClient } from "@tanstack/react-query";
 
 export default function PostReviewPractice() {
   const queryClient = useQueryClient();
-  const Data = queryClient.getQueryData<postReviewData[]>(["postsReview"]);
   const [postId, setPostId] = useState(1001);
   const { postCreate } = usePostCreateReview();
 
@@ -30,9 +29,20 @@ export default function PostReviewPractice() {
   });
 
   const onSubmit = async (data: postReviewData) => {
+    const Data =
+      queryClient.getQueryData<postReviewData[]>(["postsReview"]) ?? [];
+    console.log(Data);
+    const maxid = Data.map((prev) => prev.id);
+
+    const nextId = Math.max(postId, Math.max(...maxid) + 1);
+    // setPostId((prev) => {
+    //   console.log(Math.max(prev, Math.max(...maxid) + 1));
+    //   return Math.max(prev, Math.max(...maxid) + 1);
+    // });
+
     const item = {
       userId: 1,
-      id: postId,
+      id: nextId,
       title: data.title,
       body: data.body,
     };

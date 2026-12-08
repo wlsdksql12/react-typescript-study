@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { fetchDeleteReview } from "./postReviewApi";
 import type { postReviewData } from "./postReview.schema";
 
-export function usePostDeleteReview(id: number | null) {
+export function usePostDeleteReview() {
   const queryClient = useQueryClient();
   const postDelete = useMutation({
     mutationKey: ["postsReview"],
