@@ -22,6 +22,7 @@ import ZodBasicPractice from "./component/practice/ZodBasicPractice";
 import PostReviewPractice from "./component/postreview/PostReviewPractice";
 import PostListReview from "./component/postreview/PostListReview";
 import PostDetailReview from "./component/postreview/PostDetailReview";
+import ProductReviewPractice from "./component/productreview/ProductReviewPractice";
 
 function Home() {
   return (
@@ -213,6 +214,15 @@ function App() {
         >
           게시글 관리 시스템
         </NavLink>
+        <NavLink
+          to="product-review"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          상품 관리 시스템
+        </NavLink>
       </nav>
 
       <Routes>
@@ -277,6 +287,7 @@ function App() {
           <Route index element={<PostListReview />} />
           <Route path=":postId" element={<PostDetailReview />} />
         </Route>
+        <Route path="/product-review" element={<ProductReviewPractice />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
