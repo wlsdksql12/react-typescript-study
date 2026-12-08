@@ -5,7 +5,6 @@ import { usePostCreateReview } from "./usePostCreateReview";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   postCreateReviewSchema,
-  postReviewSchema,
   type postCreateReviewData,
   type postReviewData,
 } from "./postReview.schema";

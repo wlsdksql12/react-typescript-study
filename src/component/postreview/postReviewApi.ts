@@ -1,6 +1,4 @@
-import type { PostCreateFormData } from "../practice/postCreate.schema";
 import {
-  postCreateReviewSchema,
   postListReviewSchema,
   postReviewSchema,
   type postEditReviewData,
@@ -53,7 +51,7 @@ export async function fetchGetPostDetailReview(id: number) {
 }
 
 // 게시글 등록 API
-export async function fetchPostReview(item: PostCreateFormData) {
+export async function fetchPostReview(item: postReviewData) {
   const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
     method: "POST",
     headers: {
@@ -68,7 +66,7 @@ export async function fetchPostReview(item: PostCreateFormData) {
 
   const result: unknown = await response.json();
 
-  const parsed = postCreateReviewSchema.safeParse(result);
+  const parsed = postReviewSchema.safeParse(result);
 
   if (!parsed.success) {
     throw new Error("게시글 등록 데이터 검증 실패");
