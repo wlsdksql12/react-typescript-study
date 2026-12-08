@@ -34,7 +34,7 @@ export default function PostDetailReview() {
   const postData = post.data;
 
   const onSubmit = async (data: postEditReviewData) => {
-    console.log(data);
+    if (!postData || data.title === postData.title.trim()) return;
 
     try {
       await postPatch.mutateAsync(data);

@@ -1,3 +1,4 @@
+import type { PostCreateFormData } from "../practice/postCreate.schema";
 import {
   postCreateReviewSchema,
   postListReviewSchema,
@@ -52,7 +53,7 @@ export async function fetchGetPostDetailReview(id: number) {
 }
 
 // 게시글 등록 API
-export async function fetchPostReview(item: postReviewData) {
+export async function fetchPostReview(item: PostCreateFormData) {
   const response = await fetch("https://jsonplaceholder.typicode.com/posts", {
     method: "POST",
     headers: {

@@ -22,3 +22,5 @@ export const postEditReviewSchema = z.object({
 export type postReviewData = z.infer<typeof postReviewSchema>;
 
 export type postEditReviewData = z.infer<typeof postEditReviewSchema>;
+
+export type postCreateReviewData = z.infer<typeof postCreateReviewSchema>;

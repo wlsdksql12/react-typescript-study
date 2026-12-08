@@ -3,7 +3,12 @@ import { useForm } from "react-hook-form";
 import { Outlet } from "react-router";
 import { usePostCreateReview } from "./usePostCreateReview";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { postReviewSchema, type postReviewData } from "./postReview.schema";
+import {
+  postCreateReviewSchema,
+  postReviewSchema,
+  type postCreateReviewData,
+  type postReviewData,
+} from "./postReview.schema";
 import { useQueryClient } from "@tanstack/react-query";
 
 export default function PostReviewPractice() {
@@ -17,28 +22,22 @@ export default function PostReviewPractice() {
     reset,
     watch,
     formState: { errors, isValid, isSubmitting },
-  } = useForm({
+  } = useForm<postCreateReviewData>({
     defaultValues: {
-      userId: 1,
-      id: postId,
       title: "",
       body: "",
     },
     mode: "onChange",
-    resolver: zodResolver(postReviewSchema),
+    resolver: zodResolver(postCreateReviewSchema),
   });
 
-  const onSubmit = async (data: postReviewData) => {
+  const onSubmit = async (data: postCreateReviewData) => {
     const Data =
       queryClient.getQueryData<postReviewData[]>(["postsReview"]) ?? [];
     console.log(Data);
     const maxid = Data.map((prev) => prev.id);
 
     const nextId = Math.max(postId, Math.max(...maxid) + 1);
-    // setPostId((prev) => {
-    //   console.log(Math.max(prev, Math.max(...maxid) + 1));
-    //   return Math.max(prev, Math.max(...maxid) + 1);
-    // });
 
     const item = {
       userId: 1,
@@ -51,7 +50,7 @@ export default function PostReviewPractice() {
       await postCreate.mutateAsync(item);
 
       reset();
-      setPostId((prev) => prev + 1);
+      setPostId(nextId + 1);
     } catch (error) {
       console.error(error);
     }
