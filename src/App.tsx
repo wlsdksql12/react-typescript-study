@@ -275,7 +275,7 @@ function App() {
         <Route path="/zod-basic" element={<ZodBasicPractice />} />
         <Route path="/post-review" element={<PostReviewPractice />}>
           <Route index element={<PostListReview />} />
-          <Route path="/post-review:postId" element={<PostDetailReview />} />
+          <Route path=":postId" element={<PostDetailReview />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

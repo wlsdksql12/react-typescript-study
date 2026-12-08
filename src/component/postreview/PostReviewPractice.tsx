@@ -14,7 +14,7 @@ export default function PostReviewPractice() {
     handleSubmit,
     reset,
     watch,
-    formState: { errors, isValid, isSubmitting },
+    formState: { errors, isValid, isSubmitting, isDirty },
   } = useForm({
     defaultValues: {
       userId: 1,
@@ -37,15 +37,13 @@ export default function PostReviewPractice() {
     try {
       await postCreate.mutateAsync(item);
 
-      console.log("요청 성공");
       reset();
       setPostId((prev) => prev + 1);
     } catch (error) {
-      console.log("요청 실패");
       console.error(error);
     }
   };
-
+  console.log(isDirty);
   return (
     <div className="border box-border rounded-md w-full max-w-5xl p-4">
       <header>
@@ -113,6 +111,15 @@ export default function PostReviewPractice() {
                 {isSubmitting ? "등록중..." : "등록"}
               </button>
             </div>
+            {postCreate.isError ? (
+              <p className="text-sm text-red-500">
+                게시글 등록에 실패했습니다.
+              </p>
+            ) : postCreate.isSuccess ? (
+              <p className="text-sm text-green-500">
+                게시글 등록에 성공했습니다.
+              </p>
+            ) : null}
           </form>
         </div>
         <Outlet />

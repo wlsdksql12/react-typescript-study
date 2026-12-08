@@ -3,7 +3,7 @@ import { fetchGetPostDetailReview } from "./postReviewApi";
 
 export function usePostDetailReview(id: number) {
   const post = useQuery({
-    queryKey: ["posts", "detail", id],
+    queryKey: ["postsReview", "detail", id],
     staleTime: 120_000,
     gcTime: 180_000,
     refetchOnWindowFocus: false,

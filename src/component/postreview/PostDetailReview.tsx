@@ -20,6 +20,7 @@ export default function PostDetailReview() {
     register,
     reset,
     handleSubmit,
+    watch,
     formState: { errors, isValid, isSubmitting },
   } = useForm({
     defaultValues: {
@@ -45,6 +46,11 @@ export default function PostDetailReview() {
     }
   };
 
+  const handleEdit = () => {
+    reset();
+    setEditShow(true);
+  };
+  console.log(postId);
   return (
     <div className="border box-border rounded-md p-4 flex flex-col">
       {post.isPending ? (
@@ -115,11 +121,16 @@ export default function PostDetailReview() {
               type="submit"
               className="px-2 py-1 no-underline border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-              disabled={!isValid || isSubmitting}
+              disabled={
+                !isValid || isSubmitting || watch("title").trim().length === 0
+              }
             >
               {isSubmitting ? "수정중..." : "수정"}
             </button>
           </div>
+          {postPatch.isError ? (
+            <p className="text-sm text-red-500">게시글 수정에 실패했습니다.</p>
+          ) : null}
         </form>
       ) : (
         <>
@@ -145,7 +156,7 @@ export default function PostDetailReview() {
             <div className="flex gap-2.5">
               <button
                 type="button"
-                onClick={() => setEditShow(true)}
+                onClick={handleEdit}
                 className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
               >

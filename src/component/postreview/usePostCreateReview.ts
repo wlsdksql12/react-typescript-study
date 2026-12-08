@@ -5,13 +5,14 @@ import type { postReviewData } from "./postReview.schema";
 export function usePostCreateReview() {
   const queryClient = useQueryClient();
   const postCreate = useMutation({
-    mutationKey: ["posts"],
+    mutationKey: ["postsReview"],
+    networkMode: "always",
     mutationFn: async (item: postReviewData) => {
       await fetchPostReview(item);
     },
     onSuccess: (_data, variables) => {
       console.log(variables);
-      queryClient.setQueryData<postReviewData[]>(["posts"], (oldPost) => {
+      queryClient.setQueryData<postReviewData[]>(["postsReview"], (oldPost) => {
         if (!oldPost) return oldPost;
 
         return [...oldPost, variables];

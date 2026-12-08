@@ -5,7 +5,9 @@ import type { postEditReviewData, postReviewData } from "./postReview.schema";
 export function usePostPatchReview(id: number) {
   const queryClient = useQueryClient();
   const postPatch = useMutation({
-    mutationKey: ["posts", "detail", id],
+    mutationKey: ["postsReview", "detail", id],
+    networkMode: "always",
+    retry: false,
     mutationFn: async (data: postEditReviewData) => {
       await fetchPatchReview(data);
     },
@@ -22,13 +24,18 @@ export function usePostPatchReview(id: number) {
         },
       );
 
-      queryClient.setQueryData<postReviewData[]>(["posts"], (oldposts) => {
-        if (!oldposts) return oldposts;
+      queryClient.setQueryData<postReviewData[]>(
+        ["postsReview"],
+        (oldposts) => {
+          if (!oldposts) return oldposts;
 
-        return oldposts.map((prev) =>
-          prev.id === variables.id ? { ...prev, title: variables.title } : prev,
-        );
-      });
+          return oldposts.map((prev) =>
+            prev.id === variables.id
+              ? { ...prev, title: variables.title }
+              : prev,
+          );
+        },
+      );
     },
     onError: (error) => {
       console.log("요청 실패");

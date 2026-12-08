@@ -3,8 +3,8 @@ import { fetchGetPostReview } from "./postReviewApi";
 
 export function usePostReview() {
   const posts = useQuery({
-    queryKey: ["posts"],
-    staleTime: 10_000,
+    queryKey: ["postsReview"],
+    staleTime: 120_000,
     gcTime: 180_000,
     refetchOnWindowFocus: false,
     retry: false,

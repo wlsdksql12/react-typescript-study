@@ -5,19 +5,23 @@ import { usePostDeleteReview } from "./usePostDeleteReview";
 
 export default function PostListReview() {
   const [searchKeyword, setSearchKeyword] = useState("");
+  const [postId, setPostId] = useState<number | null>(null);
 
   const { posts } = usePostReview();
-  const { postDelete } = usePostDeleteReview();
+  const { postDelete } = usePostDeleteReview(postId);
 
   const handleDelete = (id: number) => {
+    setPostId(id);
     postDelete.mutate(id);
   };
 
   const postListFiltered =
     posts.data !== undefined
-      ? posts.data.filter((prev) => prev.title.includes(searchKeyword.trim()))
+      ? posts.data.filter((prev) =>
+          prev.title.toUpperCase().includes(searchKeyword.trim().toUpperCase()),
+        )
       : null;
-  console.log(posts.isPlaceholderData);
+  console.log(posts.isFetching);
   return (
     <div className="border box-border rounded-md p-4">
       <header className="flex justify-between items-center">
@@ -35,7 +39,7 @@ export default function PostListReview() {
         </div>
       </header>
       <hr />
-      <main className="flex flex-col gap-2.5">
+      <main className="flex flex-col gap-2.5 mb-4">
         <div className="flex justify-between items-center gap-2">
           <input
             value={searchKeyword}
@@ -61,7 +65,7 @@ export default function PostListReview() {
           <p className="flex flex-1 w-full h-full justify-center items-center text-center text-red-500">
             게시글을 불러오지 못했습니다.
           </p>
-        ) : posts.data === null ? (
+        ) : posts.data.length === 0 ? (
           <p className="flex flex-1 w-full h-full justify-center items-center text-center text-red-500">
             게시글이 없습니다.
           </p>
@@ -82,16 +86,32 @@ export default function PostListReview() {
                   onClick={() => handleDelete(prev.id)}
                   className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
                   focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30 shrink-0 whitespace-nowrap"
-                  disabled={postDelete.isPending}
+                  disabled={postDelete.isPending || posts.isFetching}
                 >
                   {postDelete.isPending ? "삭제중..." : "삭제"}
                 </button>
               </div>
+              {postDelete.isError && prev.id === postId ? (
+                <p className="text-sm text-red-500">
+                  게시글 삭제에 실패했습니다.
+                </p>
+              ) : null}
             </div>
           ))
         )}
       </main>
-      {posts.isPlaceholderData ? <p>최신 데이터를 가져오는 중입니다.</p> : null}
+      {!posts.isPending && posts.isFetching ? (
+        <p className="text-sm">최신 데이터를 가져오는 중입니다...</p>
+      ) : null}
+      <button
+        type="button"
+        onClick={() => posts.refetch()}
+        className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+                  focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30 shrink-0 whitespace-nowrap flex justify-self-end"
+        disabled={posts.isFetching || postDelete.isPending}
+      >
+        {posts.isFetching ? "게시글 새로고침중..." : "게시글 새로고침"}
+      </button>
     </div>
   );
 }
