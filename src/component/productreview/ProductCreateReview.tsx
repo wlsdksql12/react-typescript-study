@@ -166,6 +166,13 @@ export default function ProductCreateReview({
             onClick={() => reset()}
             className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+            disabled={
+              isSubmitting ||
+              (watch("title").length === 0 &&
+                watch("price") === 0 &&
+                watch("stock") === 0 &&
+                watch("category") === "")
+            }
           >
             초기화
           </button>
@@ -173,8 +180,9 @@ export default function ProductCreateReview({
             type="submit"
             className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+            disabled={!isValid || isSubmitting}
           >
-            상품 등록
+            {isSubmitting ? "상품 등록중..." : "상품 등록"}
           </button>
         </div>
       </form>

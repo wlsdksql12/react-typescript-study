@@ -21,9 +21,10 @@ export function useProductCreateReview() {
         (oldProducts) => {
           if (!oldProducts) return oldProducts;
 
-          oldProducts.products.push(variables);
-
-          return oldProducts;
+          return {
+            ...oldProducts,
+            products: [...oldProducts.products, variables],
+          };
         },
       );
     },

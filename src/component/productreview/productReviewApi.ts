@@ -1,6 +1,7 @@
 import {
   productListReviewSchema,
   productReviewSchema,
+  type productEditReviewData,
   type productListReviewData,
   type productReviewData,
 } from "./productReview.schema";
@@ -46,4 +47,21 @@ export async function fetchPostProductReview(data: productReviewData) {
   }
 
   return parsed.data;
+}
+
+export async function fetchPatchProductReview(
+  data: productEditReviewData,
+  id: number,
+) {
+  const response = await fetch(`https://dummyjson.com/products/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ price: data.price, stock: data.stock }),
+  });
+
+  if (!response.ok) {
+    throw new Error("HTTP PATCH 요청 실패");
+  }
 }

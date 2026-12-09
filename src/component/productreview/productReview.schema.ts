@@ -35,3 +35,10 @@ export const productSearchReviewSchema = z.object({
 });
 
 export type productSearchReviewData = z.infer<typeof productSearchReviewSchema>;
+
+export const productEditReviewSchema = z.object({
+  price: z.number().positive("가격을 0.01 이상으로 입력해 주세요."),
+  stock: z.number().min(0, "수량을 0보다 크게 입력해 주세요."),
+});
+
+export type productEditReviewData = z.infer<typeof productEditReviewSchema>;
