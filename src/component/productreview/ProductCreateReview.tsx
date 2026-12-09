@@ -1,23 +1,85 @@
 import { useForm } from "react-hook-form";
-import type { productCreateReviewData } from "./productReview.schema";
+import {
+  productCreateReviewSchema,
+  type productCreateReviewData,
+} from "./productReview.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { UseQueryResult } from "@tanstack/react-query";
+import { useState } from "react";
+import { useProductCreateReview } from "./useProductCreateReview";
 
-export default function ProductCreateReview() {
-  const { register, handleSubmit, reset } = useForm<productCreateReviewData>({
+interface ProductCreateReviewProps {
+  products: UseQueryResult<
+    {
+      products: {
+        id: number;
+        title: string;
+        category: string;
+        price: number;
+        stock: number;
+      }[];
+      total: number;
+      skip: number;
+      limit: number;
+    },
+    Error
+  >;
+}
+
+export default function ProductCreateReview({
+  products,
+}: ProductCreateReviewProps) {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isValid, isSubmitting },
+  } = useForm<productCreateReviewData>({
     defaultValues: {
       title: "",
       price: 0,
       stock: 0,
       category: "",
     },
+    mode: "onChange",
+    resolver: zodResolver(productCreateReviewSchema),
   });
+  const [productId, setProductId] = useState(1001);
+  const { productCreate } = useProductCreateReview();
+
+  const onSubmit = async (data: productCreateReviewData) => {
+    console.log(data);
+    const ids = products.data?.products.map((prev) => prev.id) ?? [];
+    const maxId = Math.max(...ids);
+    console.log(maxId);
+    const nextId = Math.max(productId, maxId);
+    console.log(nextId);
+
+    const item = {
+      id: nextId,
+      title: data.title,
+      price: data.price,
+      stock: data.stock,
+      category: data.category,
+    };
+
+    try {
+      await productCreate.mutateAsync(item);
+    } catch (error) {}
+  };
+
   return (
     <div className="border box-border rounded-md p-4">
       <header>
-        <span>새 상품 등록</span>
+        <span className="font-semibold">새 상품 등록</span>
       </header>
       <hr />
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="title" className="text-sm">
+      <form
+        onSubmit={handleSubmit(onSubmit, (error) => console.error(error))}
+        className="flex flex-col gap-1.5"
+      >
+        <label htmlFor="title" className="text-sm w-auto">
           상품명
         </label>
         <input
@@ -26,43 +88,80 @@ export default function ProductCreateReview() {
           className="p-1.5 border box-border rounded-md"
           placeholder="상품명을 입력하세요."
         />
+        {errors.title ? (
+          <span className="text-red-500 text-sm">{errors.title.message}</span>
+        ) : null}
         <div className="flex justify-between gap-2">
           <div className="flex flex-col flex-1">
-            <label htmlFor="price" className="text-sm">
+            <label htmlFor="price" className="text-sm w-auto">
               판매가격 ($)
             </label>
             <input
-              {...register("price")}
               id="price"
+              {...register("price", {
+                valueAsNumber: true,
+                onChange: (e) => {
+                  e.target.value = e.target.value.replace(/[^\d.]/g, "");
+                },
+              })}
               className="p-1.5 border box-border rounded-md"
               placeholder="0.00"
             />
+            {errors.price ? (
+              errors.price?.message?.includes("NaN") ? null : (
+                <span className="text-red-500 text-sm">
+                  {errors.price.message}
+                </span>
+              )
+            ) : null}
           </div>
           <div className="flex flex-col flex-1">
-            <label htmlFor="quantity" className="text-sm">
+            <label htmlFor="stock" className="text-sm w-auto">
               재고 수량
             </label>
             <input
-              {...register("stock")}
-              id="quantity"
+              id="stock"
+              {...register("stock", {
+                valueAsNumber: true,
+                onChange: (e) => {
+                  e.target.value = e.target.value.replace(/[^\d.]/g, "");
+                },
+              })}
               className="p-1.5 border box-border rounded-md"
               placeholder="0"
             />
+            {errors.stock ? (
+              errors.stock?.message?.includes("NaN") ? null : (
+                <span className="text-red-500 text-sm">
+                  {errors.stock.message}
+                </span>
+              )
+            ) : null}
           </div>
         </div>
-        <label htmlFor="category" className="text-sm">
+        <label htmlFor="category" className="text-sm w-auto">
           카테고리
         </label>
-        <select id="category" className="p-1.5 border box-border rounded-md">
-          <option>카테고리를 선택해주세요.</option>
-          <option>화장품</option>
-          <option>향수</option>
-          <option>가구</option>
-          <option>식료품</option>
+        <select
+          id="category"
+          {...register("category")}
+          className="p-1.5 border box-border rounded-md"
+        >
+          <option value="">카테고리를 선택해주세요.</option>
+          <option value="beauty">화장품</option>
+          <option value="fragrances">향수</option>
+          <option value="furniture">가구</option>
+          <option value="groceries">식료품</option>
         </select>
+        {errors.category ? (
+          <span className="text-red-500 text-sm">
+            {errors.category.message}
+          </span>
+        ) : null}
         <div className="flex justify-end gap-2.5 mt-3">
           <button
             type="button"
+            onClick={() => reset()}
             className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
           >
@@ -76,7 +175,7 @@ export default function ProductCreateReview() {
             상품 등록
           </button>
         </div>
-      </div>
+      </form>
     </div>
   );
 }

@@ -1,18 +1,52 @@
 import { useForm } from "react-hook-form";
 import type { productSearchReviewData } from "./productReview.schema";
-import { useProductReview } from "./useProductReview";
+import type { UseQueryResult } from "@tanstack/react-query";
 
-export default function ProductListReview() {
-  const { products } = useProductReview();
-  const { register } = useForm<productSearchReviewData>({
-    defaultValues: { productName: "", productCheck: false },
+interface ProductListReviewProps {
+  products: UseQueryResult<
+    {
+      products: {
+        id: number;
+        title: string;
+        category: string;
+        price: number;
+        stock: number;
+      }[];
+      total: number;
+      skip: number;
+      limit: number;
+    },
+    Error
+  >;
+}
+
+export default function ProductListReview({
+  products,
+}: ProductListReviewProps) {
+  const { register, reset, watch } = useForm<productSearchReviewData>({
+    defaultValues: { productName: "", productCheck: false, category: "" },
   });
-  console.log(products.data?.products);
+  const productsFiltered = products.data?.products.filter((prev) => {
+    const searchKeyword = prev.title
+      .toUpperCase()
+      .includes(watch("productName").trim().toUpperCase());
+
+    const selectCategory =
+      watch("category") === ""
+        ? prev.category !== watch("category")
+        : prev.category === watch("category");
+
+    return searchKeyword && selectCategory;
+  });
+
   return (
     <div className="border box-border rounded-md p-4 w-full">
       <header className="flex justify-between">
-        <span>상품 목록</span>
-        <span>검색결과 3 / 3</span>
+        <span className="font-semibold">상품 목록</span>
+        <span>
+          검색결과 {productsFiltered?.length}개 /{" "}
+          {products.data?.products.length}개
+        </span>
       </header>
       <input
         {...register("productName")}
@@ -20,15 +54,19 @@ export default function ProductListReview() {
         placeholder="상품명 검색"
       />
       <div className="flex gap-2.5 my-3 ">
-        <select className="p-1.5 border box-border rounded-md w-full">
-          <option>전체 카테고리</option>
-          <option>화장품</option>
-          <option>향수</option>
-          <option>가구</option>
-          <option>식료품</option>
+        <select
+          {...register("category")}
+          className="p-1.5 border box-border rounded-md w-full"
+        >
+          <option value="">전체 카테고리</option>
+          <option value="beauty">화장품</option>
+          <option value="fragrances">향수</option>
+          <option value="furniture">가구</option>
+          <option value="groceries">식료품</option>
         </select>
         <button
           type="button"
+          onClick={() => reset()}
           className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
         >
@@ -45,26 +83,43 @@ export default function ProductListReview() {
       </label>
       <hr />
       {products.isPending ? (
-        <p>상품 목록을 불러오는중입니다.</p>
+        <p className="text-center">상품 목록을 불러오는중입니다.</p>
       ) : products.isError ? (
-        <p>상품 목록을 불러오지 못했습니다.</p>
-      ) : products.data.products.length === 0 ? (
-        <p>상품이 없습니다.</p>
+        <p className="text-center text-red-500">
+          상품 목록을 불러오지 못했습니다.
+        </p>
+      ) : products.data?.products.length === 0 ? (
+        <p className="text-center text-red-500">상품이 없습니다.</p>
+      ) : productsFiltered === undefined || productsFiltered.length === 0 ? (
+        <p className="text-center">조건에 맞는 상품이 없습니다.</p>
       ) : (
-        products.data.products.map((prev) => (
+        productsFiltered.map((prev) => (
           <div
             key={prev.id}
-            className="border box-border rounded-md p-1 mb-2.5"
+            className="border box-border rounded-md p-2 mb-2.5 flex flex-col gap-2"
           >
-            <span className="my-1">{prev.title}</span>
-            <div className="flex justify-between">
+            <span className="my-1 font-semibold">{prev.title}</span>
+            <div className="flex justify-between items-center">
               <span className="text-sm">
-                ID:{prev.id} / {prev.category}
+                ID:{prev.id} ·{" "}
+                {prev.category === "beauty"
+                  ? "화장품"
+                  : prev.category === "fragrances"
+                    ? "향수"
+                    : prev.category === "furniture"
+                      ? "가구"
+                      : prev.category === "groceries"
+                        ? "식료품"
+                        : null}
               </span>
-              <span className="text-sm">${prev.price}</span>
+              <span className="text-sm">＄{prev.price}</span>
             </div>
             <div>
-              <span>재고 {prev.stock}개</span>
+              <span
+                className={`${prev.stock === 0 ? "text-red-500" : "text-green-500"}`}
+              >
+                {prev.stock === 0 ? "품절" : `재고 ${prev.stock}개`}
+              </span>
               <div className="flex justify-self-end gap-1.5">
                 <button
                   type="button"
@@ -75,8 +130,8 @@ export default function ProductListReview() {
                 </button>
                 <button
                   type="button"
-                  className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
-            focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+                  className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-orange-400 text-white border-orange-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+                             enabled:hover:bg-red-500 enabled:hover:border-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
                 >
                   삭제
                 </button>
