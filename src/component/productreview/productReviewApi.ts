@@ -1,7 +1,6 @@
 import {
   productListReviewSchema,
   productReviewSchema,
-  type productCreateReviewData,
   type productListReviewData,
   type productReviewData,
 } from "./productReview.schema";

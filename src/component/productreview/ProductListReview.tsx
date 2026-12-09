@@ -73,14 +73,25 @@ export default function ProductListReview({
           검색 초기화
         </button>
       </div>
-      <label htmlFor="productCheck" className="">
-        <input
-          type="checkbox"
-          id="productCheck"
-          {...register("productCheck")}
-        />
-        재고가 있는 상품만 보기
-      </label>
+      <div className="flex justify-between items-center">
+        <label htmlFor="productCheck" className="">
+          <input
+            type="checkbox"
+            id="productCheck"
+            {...register("productCheck")}
+          />
+          재고가 있는 상품만 보기
+        </label>
+        <button
+          type="button"
+          onClick={() => products.refetch()}
+          className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+            focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
+          disabled={products.isFetching}
+        >
+          {products.isFetching ? "새로고침중..." : "서버 새로고침"}
+        </button>
+      </div>
       <hr />
       {products.isPending ? (
         <p className="text-center">상품 목록을 불러오는중입니다.</p>

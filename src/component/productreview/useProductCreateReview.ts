@@ -10,7 +10,6 @@ export function useProductCreateReview() {
 
   const productCreate = useMutation({
     mutationKey: ["products"],
-    networkMode: "always",
     mutationFn: async (data: productReviewData) => {
       await fetchPostProductReview(data);
     },
@@ -20,7 +19,6 @@ export function useProductCreateReview() {
       queryClient.setQueryData<productListReviewData>(
         ["products"],
         (oldProducts) => {
-          console.log(oldProducts);
           if (!oldProducts) return oldProducts;
 
           oldProducts.products.push(variables);

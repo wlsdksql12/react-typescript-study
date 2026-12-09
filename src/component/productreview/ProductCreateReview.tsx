@@ -49,12 +49,9 @@ export default function ProductCreateReview({
   const { productCreate } = useProductCreateReview();
 
   const onSubmit = async (data: productCreateReviewData) => {
-    console.log(data);
     const ids = products.data?.products.map((prev) => prev.id) ?? [];
     const maxId = Math.max(...ids);
-    console.log(maxId);
-    const nextId = Math.max(productId, maxId);
-    console.log(nextId);
+    const nextId = Math.max(productId, maxId + 1);
 
     const item = {
       id: nextId,
@@ -66,7 +63,12 @@ export default function ProductCreateReview({
 
     try {
       await productCreate.mutateAsync(item);
-    } catch (error) {}
+
+      reset();
+      setProductId(nextId + 1);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
