@@ -9,6 +9,7 @@ export function useProductPatchReview() {
   const queryClient = useQueryClient();
   const productPatch = useMutation({
     mutationKey: ["products"],
+    networkMode: "always",
     mutationFn: async ({
       data,
       id,
@@ -16,7 +17,9 @@ export function useProductPatchReview() {
       data: productEditReviewData;
       id: number;
     }) => {
-      await fetchPatchProductReview(data, id);
+      if (id < 1000) {
+        await fetchPatchProductReview(data, id);
+      }
     },
     onSuccess: (_data, variables) => {
       console.log("요청 성공");
@@ -30,7 +33,6 @@ export function useProductPatchReview() {
           console.log("variables", variables.id);
 
           const products = oldProducts.products.map((prev) => {
-            console.log(prev);
             return prev.id === variables.id
               ? {
                   ...prev,

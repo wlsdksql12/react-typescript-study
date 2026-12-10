@@ -21,8 +21,12 @@ export type productListReviewData = z.infer<typeof productListReviewSchema>;
 
 export const productCreateReviewSchema = z.object({
   title: z.string().trim().min(2, "상품명을 2글자이상 입력해 주세요."),
-  price: z.number().positive("가격을 0.01 이상으로 입력해 주세요."),
-  stock: z.number().min(0, "수량을 0보다 크게 입력해 주세요."),
+  price: z
+    .number()
+    .positive("가격을 0.01 이상으로 입력해 주세요.")
+    .multipleOf(0.01, "소수점을 둘째 자리까지만 입력할 수 있습니다.")
+    .nullable(),
+  stock: z.number().min(0, "수량을 0이상으로 입력해 주세요.").nullable(),
   category: z.string().trim().min(1, "카테고리를 선택해 주세요."),
 });
 
@@ -37,8 +41,14 @@ export const productSearchReviewSchema = z.object({
 export type productSearchReviewData = z.infer<typeof productSearchReviewSchema>;
 
 export const productEditReviewSchema = z.object({
-  price: z.number().positive("가격을 0.01 이상으로 입력해 주세요."),
-  stock: z.number().min(0, "수량을 0보다 크게 입력해 주세요."),
+  price: z
+    .number()
+    .positive("가격을 0.01 이상으로 입력해 주세요.")
+    .multipleOf(0.01, "소수점을 둘째 자리까지만 입력할 수 있습니다."),
+  stock: z
+    .number()
+    .min(0, "수량을 0이상으로 입력해 주세요.")
+    .int("수량을 0이상으로 입력해 주세요."),
 });
 
 export type productEditReviewData = z.infer<typeof productEditReviewSchema>;

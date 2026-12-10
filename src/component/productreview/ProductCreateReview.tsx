@@ -34,12 +34,12 @@ export default function ProductCreateReview({
     handleSubmit,
     reset,
     watch,
-    formState: { errors, isValid, isSubmitting },
+    formState: { errors, isValid, isSubmitting, isDirty },
   } = useForm<productCreateReviewData>({
     defaultValues: {
       title: "",
-      price: 0,
-      stock: 0,
+      price: null,
+      stock: null,
       category: "",
     },
     mode: "onChange",
@@ -49,6 +49,8 @@ export default function ProductCreateReview({
   const { productCreate } = useProductCreateReview();
 
   const onSubmit = async (data: productCreateReviewData) => {
+    if (data.price === null || data.stock === null) return;
+
     const ids = products.data?.products.map((prev) => prev.id) ?? [];
     const maxId = Math.max(...ids);
     const nextId = Math.max(productId, maxId + 1);
@@ -126,7 +128,7 @@ export default function ProductCreateReview({
               {...register("stock", {
                 valueAsNumber: true,
                 onChange: (e) => {
-                  e.target.value = e.target.value.replace(/[^\d.]/g, "");
+                  e.target.value = e.target.value.replace(/[^\d]/g, "");
                 },
               })}
               className="p-1.5 border box-border rounded-md"
@@ -171,7 +173,8 @@ export default function ProductCreateReview({
               (watch("title").length === 0 &&
                 watch("price") === 0 &&
                 watch("stock") === 0 &&
-                watch("category") === "")
+                watch("category") === "") ||
+              !isDirty
             }
           >
             초기화
