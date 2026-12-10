@@ -172,7 +172,8 @@ export default function ProductListReview({
                   />
                 ) : (
                   <>
-                    {productDelete.isError ? (
+                    {productDelete.isError &&
+                    productDelete.variables === prev.id ? (
                       <p className="text-sm text-red-500">
                         삭제를 하지 못했습니다.
                       </p>

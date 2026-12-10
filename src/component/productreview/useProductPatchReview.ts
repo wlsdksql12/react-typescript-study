@@ -42,7 +42,7 @@ export function useProductPatchReview() {
               : prev;
           });
 
-          return { ...oldProducts, products: [...products] };
+          return { ...oldProducts, products: products };
         },
       );
     },

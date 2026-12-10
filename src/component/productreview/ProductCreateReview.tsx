@@ -22,7 +22,6 @@ export default function ProductCreateReview({
     register,
     handleSubmit,
     reset,
-    watch,
     formState: { errors, isValid, isSubmitting, isDirty },
   } = useForm<productCreateReviewData>({
     defaultValues: {
