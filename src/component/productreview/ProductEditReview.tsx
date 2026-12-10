@@ -17,6 +17,7 @@ interface ProductEditReviewProps {
   >;
   price: number;
   stock: number;
+  productCreateCheck: boolean;
 }
 
 export default function ProductEditReview({
@@ -24,6 +25,7 @@ export default function ProductEditReview({
   setProductEdit,
   price,
   stock,
+  productCreateCheck,
 }: ProductEditReviewProps) {
   const {
     register,
@@ -119,7 +121,7 @@ export default function ProductEditReview({
           onClick={handleEditCancel}
           className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
                   focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-          disabled={isSubmitting}
+          disabled={isSubmitting || productCreateCheck}
         >
           취소
         </button>
@@ -127,7 +129,7 @@ export default function ProductEditReview({
           type="submit"
           className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
                   focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-          disabled={!isValid || isSubmitting || !isDirty}
+          disabled={!isValid || isSubmitting || !isDirty || productCreateCheck}
         >
           {isSubmitting ? "저장중..." : "저장"}
         </button>

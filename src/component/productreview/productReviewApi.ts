@@ -65,3 +65,13 @@ export async function fetchPatchProductReview(
     throw new Error("HTTP PATCH 요청 실패");
   }
 }
+
+export async function fetchDeleteProductReview(id: number) {
+  const response = await fetch(`https://dummyjson.com/products/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("HTTP DELETE 요청 실패");
+  }
+}

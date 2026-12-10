@@ -1,9 +1,11 @@
+import { useState } from "react";
 import ProductCreateReview from "./ProductCreateReview";
 import ProductListReview from "./ProductListReview";
 import { useProductReview } from "./useProductReview";
 
 export default function ProductReviewPractice() {
   const { products } = useProductReview();
+  const [productCreateCheck, setProductCreateCheck] = useState(false);
   const saleList =
     products.data?.products.filter((prev) => prev.stock !== 0) ?? [];
   const soldOut =
@@ -27,9 +29,16 @@ export default function ProductReviewPractice() {
           <span>{soldOut.length}개</span>
         </div>
       </div>
-      <ProductCreateReview products={products} />
-      <br />
-      <ProductListReview products={products} />
+      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-[250px_minmax(0,1fr)]">
+        <ProductCreateReview
+          products={products}
+          setProductCreateCheck={setProductCreateCheck}
+        />
+        <ProductListReview
+          products={products}
+          productCreateCheck={productCreateCheck}
+        />
+      </div>
     </div>
   );
 }

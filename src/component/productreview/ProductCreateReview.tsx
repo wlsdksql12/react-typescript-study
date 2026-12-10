@@ -24,10 +24,12 @@ interface ProductCreateReviewProps {
     },
     Error
   >;
+  setProductCreateCheck: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export default function ProductCreateReview({
   products,
+  setProductCreateCheck,
 }: ProductCreateReviewProps) {
   const {
     register,
@@ -64,12 +66,16 @@ export default function ProductCreateReview({
     };
 
     try {
+      setProductCreateCheck(true);
+
       await productCreate.mutateAsync(item);
 
       reset();
       setProductId(nextId + 1);
     } catch (error) {
       console.error(error);
+    } finally {
+      setProductCreateCheck(false);
     }
   };
 
@@ -95,7 +101,7 @@ export default function ProductCreateReview({
         {errors.title ? (
           <span className="text-red-500 text-sm">{errors.title.message}</span>
         ) : null}
-        <div className="flex justify-between gap-2">
+        <div className="flex justify-between gap-2 md:flex-col">
           <div className="flex flex-col flex-1">
             <label htmlFor="price" className="text-sm w-auto">
               판매가격 ($)
@@ -109,7 +115,7 @@ export default function ProductCreateReview({
                 },
               })}
               className="p-1.5 border box-border rounded-md"
-              placeholder="0.00"
+              placeholder="판매가격을 입력해 주세요."
             />
             {errors.price ? (
               errors.price?.message?.includes("NaN") ? null : (
@@ -132,7 +138,7 @@ export default function ProductCreateReview({
                 },
               })}
               className="p-1.5 border box-border rounded-md"
-              placeholder="0"
+              placeholder="재고 수량을 입력해 주세요."
             />
             {errors.stock ? (
               errors.stock?.message?.includes("NaN") ? null : (

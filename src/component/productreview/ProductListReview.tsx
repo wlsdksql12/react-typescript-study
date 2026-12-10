@@ -3,6 +3,7 @@ import { type productSearchReviewData } from "./productReview.schema";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useState } from "react";
 import ProductEditReview from "./ProductEditReview";
+import { useProductDeleteReview } from "./useProductDeleteReview";
 
 interface ProductListReviewProps {
   products: UseQueryResult<
@@ -20,10 +21,12 @@ interface ProductListReviewProps {
     },
     Error
   >;
+  productCreateCheck: boolean;
 }
 
 export default function ProductListReview({
   products,
+  productCreateCheck,
 }: ProductListReviewProps) {
   const {
     register,
@@ -33,6 +36,14 @@ export default function ProductListReview({
   } = useForm<productSearchReviewData>({
     defaultValues: { productName: "", productCheck: false, category: "" },
   });
+
+  const [productEdit, setProductEdit] = useState({
+    id: 0,
+    checkEdit: false,
+    submitting: false,
+  });
+
+  const { productDelete } = useProductDeleteReview();
 
   const productsFiltered = products.data?.products.filter((prev) => {
     const searchKeyword = prev.title
@@ -51,18 +62,12 @@ export default function ProductListReview({
     return searchKeyword && selectCategory && productCheckStock;
   });
 
-  const [productEdit, setProductEdit] = useState({
-    id: 0,
-    checkEdit: false,
-    submitting: false,
-  });
-
   const handleEdit = (id: number) => {
     setProductEdit((prev) => ({ ...prev, id: id, checkEdit: true }));
   };
 
   return (
-    <div className="border box-border rounded-md p-4 w-full">
+    <div className="border box-border rounded-md p-4 w-full md:h-112.5">
       <header className="flex justify-between">
         <span className="font-semibold">상품 목록</span>
         <span>
@@ -91,7 +96,12 @@ export default function ProductListReview({
           onClick={() => reset()}
           className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-          disabled={products.isFetching || productEdit.submitting || !isDirty}
+          disabled={
+            products.isFetching ||
+            productEdit.submitting ||
+            !isDirty ||
+            productCreateCheck
+          }
         >
           검색 초기화
         </button>
@@ -110,85 +120,104 @@ export default function ProductListReview({
           onClick={() => products.refetch()}
           className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-          disabled={products.isFetching || productEdit.submitting}
+          disabled={
+            products.isFetching ||
+            productEdit.submitting ||
+            productDelete.isPending ||
+            productCreateCheck
+          }
         >
           {products.isFetching ? "새로고침중..." : "서버 새로고침"}
         </button>
       </div>
       <hr />
-      {!products.isPending && products.isFetching ? (
-        <p className="text-sm">최신 데이터를 불러오는 중입니다...</p>
-      ) : null}
-      {products.isPending ? (
-        <p className="text-center">상품 목록을 불러오는중입니다.</p>
-      ) : products.isError ? (
-        <p className="text-center text-red-500">
-          상품 목록을 불러오지 못했습니다.
-        </p>
-      ) : products.data?.products.length === 0 ? (
-        <p className="text-center text-red-500">상품이 없습니다.</p>
-      ) : productsFiltered === undefined || productsFiltered.length === 0 ? (
-        <p className="text-center">조건에 맞는 상품이 없습니다.</p>
-      ) : (
-        productsFiltered.map((prev) => (
-          <div
-            key={prev.id}
-            className="border box-border rounded-md p-2 mb-2.5 flex flex-col gap-2"
-          >
-            <span className="my-1 font-semibold">{prev.title}</span>
-            <div className="flex justify-between items-center">
-              <span className="text-sm">
-                ID:{prev.id} ·{" "}
-                {prev.category === "beauty"
-                  ? "화장품"
-                  : prev.category === "fragrances"
-                    ? "향수"
-                    : prev.category === "furniture"
-                      ? "가구"
-                      : prev.category === "groceries"
-                        ? "식료품"
-                        : null}
-              </span>
-              <span className="text-sm">＄{prev.price}</span>
-            </div>
-            <div>
-              <span
-                className={`${prev.stock === 0 ? "text-red-500" : "text-green-500"}`}
-              >
-                {prev.stock === 0 ? "품절" : `재고 ${prev.stock}개`}
-              </span>
-              {productEdit.checkEdit && prev.id === productEdit.id ? (
-                <ProductEditReview
-                  id={productEdit.id}
-                  setProductEdit={setProductEdit}
-                  price={prev.price}
-                  stock={prev.stock}
-                />
-              ) : (
-                <div className="flex justify-self-end gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleEdit(prev.id)}
-                    className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+      <div className="md:overflow-y-scroll md:h-64 md:[scroll-width:none] md:[&::-webkit-scrollbar]:hidden">
+        {!products.isPending && products.isFetching ? (
+          <p className="text-sm">최신 데이터를 불러오는 중입니다...</p>
+        ) : null}
+        {products.isPending ? (
+          <p className="text-center">상품 목록을 불러오는중입니다.</p>
+        ) : products.isError ? (
+          <p className="text-center text-red-500">
+            상품 목록을 불러오지 못했습니다.
+          </p>
+        ) : products.data?.products.length === 0 ? (
+          <p className="text-center text-red-500">상품이 없습니다.</p>
+        ) : productsFiltered === undefined || productsFiltered.length === 0 ? (
+          <p className="text-center">조건에 맞는 상품이 없습니다.</p>
+        ) : (
+          productsFiltered.map((prev) => (
+            <div
+              key={prev.id}
+              className="border box-border rounded-md p-2 mb-2.5 flex flex-col gap-2"
+            >
+              <span className="my-1 font-semibold">{prev.title}</span>
+              <div className="flex justify-between items-center">
+                <span className="text-sm">
+                  ID:{prev.id} ·{" "}
+                  {prev.category === "beauty"
+                    ? "화장품"
+                    : prev.category === "fragrances"
+                      ? "향수"
+                      : prev.category === "furniture"
+                        ? "가구"
+                        : prev.category === "groceries"
+                          ? "식료품"
+                          : null}
+                </span>
+                <span className="text-sm">＄{prev.price}</span>
+              </div>
+              <div>
+                <span
+                  className={`${prev.stock === 0 ? "text-red-500" : "text-green-500"}`}
+                >
+                  {prev.stock === 0 ? "품절" : `재고 ${prev.stock}개`}
+                </span>
+                {productEdit.checkEdit && prev.id === productEdit.id ? (
+                  <ProductEditReview
+                    id={productEdit.id}
+                    setProductEdit={setProductEdit}
+                    price={prev.price}
+                    stock={prev.stock}
+                    productCreateCheck={productCreateCheck}
+                  />
+                ) : (
+                  <div className="flex justify-self-end gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleEdit(prev.id)}
+                      className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
                     focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-                    disabled={products.isFetching || productEdit.submitting}
-                  >
-                    수정
-                  </button>
-                  <button
-                    type="button"
-                    className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-orange-400 text-white border-orange-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+                      disabled={
+                        products.isFetching ||
+                        productEdit.submitting ||
+                        productDelete.isPending ||
+                        productCreateCheck
+                      }
+                    >
+                      수정
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => productDelete.mutate(prev.id)}
+                      className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-orange-400 text-white border-orange-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
                     enabled:hover:bg-red-500 enabled:hover:border-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-                    disabled={products.isFetching || productEdit.submitting}
-                  >
-                    삭제
-                  </button>
-                </div>
-              )}
+                      disabled={
+                        products.isFetching ||
+                        productEdit.submitting ||
+                        productDelete.isPending ||
+                        productCreateCheck
+                      }
+                    >
+                      {productDelete.isPending ? "삭제중..." : "삭제"}
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))
-      )}
+          ))
+        )}
+      </div>
     </div>
   );
 }
