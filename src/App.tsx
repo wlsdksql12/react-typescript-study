@@ -23,6 +23,8 @@ import PostReviewPractice from "./component/postreview/PostReviewPractice";
 import PostListReview from "./component/postreview/PostListReview";
 import PostDetailReview from "./component/postreview/PostDetailReview";
 import ProductReviewPractice from "./component/productreview/ProductReviewPractice";
+import UserReviewPractice from "./component/userReview/UserReviewPractice";
+import UserListReview from "./component/userReview/UserListReview";
 
 function Home() {
   return (
@@ -223,6 +225,15 @@ function App() {
         >
           상품 관리 시스템
         </NavLink>
+        <NavLink
+          to="user-review"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          회원 관리 시스템
+        </NavLink>
       </nav>
 
       <Routes>
@@ -288,6 +299,9 @@ function App() {
           <Route path=":postId" element={<PostDetailReview />} />
         </Route>
         <Route path="/product-review" element={<ProductReviewPractice />} />
+        <Route path="/user-review" element={<UserReviewPractice />}>
+          <Route index element={<UserListReview />} />
+        </Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>
