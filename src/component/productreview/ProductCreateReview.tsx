@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import {
   productCreateReviewSchema,
   type productCreateReviewData,
+  type productListReviewData,
 } from "./productReview.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { UseQueryResult } from "@tanstack/react-query";
@@ -9,21 +10,7 @@ import { useState } from "react";
 import { useProductCreateReview } from "./useProductCreateReview";
 
 interface ProductCreateReviewProps {
-  products: UseQueryResult<
-    {
-      products: {
-        id: number;
-        title: string;
-        category: string;
-        price: number;
-        stock: number;
-      }[];
-      total: number;
-      skip: number;
-      limit: number;
-    },
-    Error
-  >;
+  products: UseQueryResult<productListReviewData, Error>;
   setProductCreateCheck: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
@@ -168,20 +155,16 @@ export default function ProductCreateReview({
             {errors.category.message}
           </span>
         ) : null}
+        {productCreate.isError ? (
+          <p className="text-sm text-red-500">상품 등록을 하지 못했습니다.</p>
+        ) : null}
         <div className="flex justify-end gap-2.5 mt-3">
           <button
             type="button"
             onClick={() => reset()}
             className="px-2 py-1 border box-border rounded-md bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
             focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-            disabled={
-              isSubmitting ||
-              (watch("title").length === 0 &&
-                watch("price") === 0 &&
-                watch("stock") === 0 &&
-                watch("category") === "") ||
-              !isDirty
-            }
+            disabled={isSubmitting || !isDirty}
           >
             초기화
           </button>

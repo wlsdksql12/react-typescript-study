@@ -1,26 +1,15 @@
 import { useForm } from "react-hook-form";
-import { type productSearchReviewData } from "./productReview.schema";
+import {
+  type productListReviewData,
+  type productSearchReviewData,
+} from "./productReview.schema";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useState } from "react";
 import ProductEditReview from "./ProductEditReview";
 import { useProductDeleteReview } from "./useProductDeleteReview";
 
 interface ProductListReviewProps {
-  products: UseQueryResult<
-    {
-      products: {
-        id: number;
-        title: string;
-        category: string;
-        price: number;
-        stock: number;
-      }[];
-      total: number;
-      skip: number;
-      limit: number;
-    },
-    Error
-  >;
+  products: UseQueryResult<productListReviewData, Error>;
   productCreateCheck: boolean;
 }
 
@@ -182,36 +171,43 @@ export default function ProductListReview({
                     productCreateCheck={productCreateCheck}
                   />
                 ) : (
-                  <div className="flex justify-self-end gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => handleEdit(prev.id)}
-                      className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+                  <>
+                    {productDelete.isError ? (
+                      <p className="text-sm text-red-500">
+                        삭제를 하지 못했습니다.
+                      </p>
+                    ) : null}
+                    <div className="flex justify-self-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleEdit(prev.id)}
+                        className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-blue-500 text-white border-blue-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
                     focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-                      disabled={
-                        products.isFetching ||
-                        productEdit.submitting ||
-                        productDelete.isPending ||
-                        productCreateCheck
-                      }
-                    >
-                      수정
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => productDelete.mutate(prev.id)}
-                      className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-orange-400 text-white border-orange-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
+                        disabled={
+                          products.isFetching ||
+                          productEdit.submitting ||
+                          productDelete.isPending ||
+                          productCreateCheck
+                        }
+                      >
+                        수정
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => productDelete.mutate(prev.id)}
+                        className="px-2 py-1 border box-border rounded-md shrink-0 whitespace-nowrap bg-orange-400 text-white border-orange-500 enabled:hover:cursor-pointer enabled:hover:duration-300 enabled:hover:-translate-y-1
                     enabled:hover:bg-red-500 enabled:hover:border-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-                      disabled={
-                        products.isFetching ||
-                        productEdit.submitting ||
-                        productDelete.isPending ||
-                        productCreateCheck
-                      }
-                    >
-                      {productDelete.isPending ? "삭제중..." : "삭제"}
-                    </button>
-                  </div>
+                        disabled={
+                          products.isFetching ||
+                          productEdit.submitting ||
+                          productDelete.isPending ||
+                          productCreateCheck
+                        }
+                      >
+                        {productDelete.isPending ? "삭제중..." : "삭제"}
+                      </button>
+                    </div>
+                  </>
                 )}
               </div>
             </div>

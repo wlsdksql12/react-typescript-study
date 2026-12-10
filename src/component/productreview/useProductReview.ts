@@ -4,7 +4,7 @@ import { fetchGetProductReview } from "./productReviewApi";
 export function useProductReview() {
   const products = useQuery({
     queryKey: ["products"],
-    staleTime: 10_000,
+    staleTime: 120_000,
     gcTime: 180_000,
     refetchOnWindowFocus: false,
     retry: false,

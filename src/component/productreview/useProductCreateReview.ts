@@ -10,6 +10,7 @@ export function useProductCreateReview() {
 
   const productCreate = useMutation({
     mutationKey: ["products"],
+    networkMode: "always",
     mutationFn: async (data: productReviewData) => {
       await fetchPostProductReview(data);
     },

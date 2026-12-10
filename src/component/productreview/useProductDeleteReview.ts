@@ -23,7 +23,7 @@ export function useProductDeleteReview() {
             (prev) => prev.id !== variables,
           );
 
-          return { ...oldProducts, products: [...newProducts] };
+          return { ...oldProducts, products: newProducts };
         },
       );
     },
