@@ -3,7 +3,7 @@ import { fetchGetUserReview } from "./userReviewApi";
 import type { userListReviewData } from "./userReview.schema";
 
 export function useUserReview() {
-  const users = useQuery<userListReviewData[]>({
+  const users = useQuery<userListReviewData>({
     queryKey: ["users"],
     staleTime: 120_000,
     gcTime: 300_000,
@@ -11,6 +11,8 @@ export function useUserReview() {
     retry: false,
     queryFn: async ({ signal }) => {
       const result = await fetchGetUserReview(signal);
+
+      return result;
     },
   });
 

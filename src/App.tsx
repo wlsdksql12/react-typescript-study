@@ -25,6 +25,8 @@ import PostDetailReview from "./component/postreview/PostDetailReview";
 import ProductReviewPractice from "./component/productreview/ProductReviewPractice";
 import UserReviewPractice from "./component/userReview/UserReviewPractice";
 import UserListReview from "./component/userReview/UserListReview";
+import UserDetailReview from "./component/userReview/UserDetailReview";
+import UserEditReview from "./component/userReview/UserEditReview";
 
 function Home() {
   return (
@@ -301,6 +303,8 @@ function App() {
         <Route path="/product-review" element={<ProductReviewPractice />} />
         <Route path="/user-review" element={<UserReviewPractice />}>
           <Route index element={<UserListReview />} />
+          <Route path=":userId/Detail" element={<UserEditReview />} />
+          <Route path=":userId" element={<UserDetailReview />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
