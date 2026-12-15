@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useCounterStore } from "../../stores/useCounterStore";
 
 function CounterDisplay() {
@@ -16,33 +17,54 @@ function CounterControls() {
   const increase = useCounterStore((state) => state.increase);
   const decrease = useCounterStore((state) => state.decrease);
   const reset = useCounterStore((state) => state.reset);
+  const [changeCount, setChangeCount] = useState<number>(0);
+
+  const handleChangeCount = (event: React.ChangeEvent<HTMLInputElement>) => {
+    console.log(event.target.value);
+    setChangeCount(Number(event.target.value));
+  };
 
   return (
-    <div className="flex justify-between items-center gap-2">
-      <button
-        type="button"
-        onClick={decrease}
-        className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
-        disabled={count === 0}
-      >
-        감소 -1
-      </button>
-      <button
-        type="button"
-        onClick={reset}
-        className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
-        disabled={count === 0}
-      >
-        리셋
-      </button>
-      <button
-        type="button"
-        onClick={increase}
-        className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
-      >
-        증가 +1
-      </button>
-    </div>
+    <>
+      <div className="flex flex-col">
+        <label htmlFor="changeCount" className="text-sm">
+          변경할 숫자
+        </label>
+        <input
+          id="changeCount"
+          value={changeCount}
+          type="number"
+          onChange={handleChangeCount}
+          className="p-2 border box-border rounded-4xl"
+          placeholder="1 이상의 정수를 입력하세요."
+        />
+      </div>
+      <div className="flex justify-between items-center gap-2">
+        <button
+          type="button"
+          onClick={decrease(changeCount)}
+          className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
+          disabled={count === 0}
+        >
+          감소 -1
+        </button>
+        <button
+          type="button"
+          onClick={reset}
+          className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
+          disabled={count === 0}
+        >
+          리셋
+        </button>
+        <button
+          type="button"
+          onClick={increase(changeCount)}
+          className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
+        >
+          증가 +1
+        </button>
+      </div>
+    </>
   );
 }
 

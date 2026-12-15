@@ -2,24 +2,29 @@ import { create } from "zustand";
 
 interface counterStore {
   count: number;
-  increase: () => void;
-  decrease: () => void;
+  //   changeCount: number;
+  increase: (item: number) => void;
+  decrease: (item: number) => void;
   reset: () => void;
 }
 
-export const useCounterStore = create<counterStore>()((set) => ({
+export const useCounterStore = create<counterStore>()((set, get) => ({
   count: 0,
 
-  increase: () => {
-    set((state) => ({
-      count: state.count + 1,
-    }));
+  increase: (item: number) => {
+    const currentCount = get().count;
+
+    set({
+      count: currentCount + item,
+    });
   },
 
-  decrease: () => {
-    set((state) => ({
-      count: Math.max(0, state.count - 1),
-    }));
+  decrease: (item: number) => {
+    const currentCount = get().count;
+
+    set({
+      count: Math.max(0, currentCount - item),
+    });
   },
 
   reset: () => {
