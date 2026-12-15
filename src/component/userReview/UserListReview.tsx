@@ -22,7 +22,7 @@ export default function UserListReview() {
   });
 
   const usersFiltered = users.data?.users.filter((prev) => {
-    const name = prev.firstName + prev.lastName;
+    const name = prev.firstName + " " + prev.lastName;
 
     const searchKeyword =
       name
@@ -78,13 +78,13 @@ export default function UserListReview() {
           onClick={() => users.refetch()}
           className="border box-border rounded-md px-2 py-1 bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30 max-w-fit self-end"
-          disabled={users.isRefetching || userDelete.isPending}
+          disabled={users.isFetching || userDelete.isPending}
         >
-          {users.isRefetching ? "서버 새로고침중..." : "서버 새로고침"}
+          {users.isFetching ? "서버 새로고침중..." : "서버 새로고침"}
         </button>
       </div>
       <hr />
-      {(!users.isPending && users.isFetching) || users.isRefetching ? (
+      {!users.isPending && users.isFetching ? (
         <p className="text-sm">최신 데이터를 받아오는중입니다...</p>
       ) : null}
       <div className="flex flex-col gap-2 md:h-72 md:overflow-scroll md:[scroll-width:none] md:[&::-webkit-scrollbar]:hidden">

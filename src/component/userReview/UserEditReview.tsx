@@ -3,25 +3,36 @@ import { useForm } from "react-hook-form";
 import {
   userEditReviewSchema,
   type userEditReviewData,
+  type userListReviewData,
 } from "./userReview.schema";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useOutletContext, useParams } from "react-router";
 import { useUserEditReview } from "./useUserEditReview";
+import type { UseQueryResult } from "@tanstack/react-query";
 
 export default function UserEditReview() {
   const { userId } = useParams();
+  const id = userId !== undefined ? Number(userId) : 0;
+  const users = useOutletContext<UseQueryResult<userListReviewData, Error>>();
+  const userDetail = users.data?.users.find((prev) => prev.id === id);
+
+  if (userDetail === undefined) {
+    return;
+  }
+
   const { userEdit } = useUserEditReview(Number(userId));
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isValid, isSubmitting },
+    watch,
+    formState: { errors, isValid, isSubmitting, isDirty },
   } = useForm({
     defaultValues: {
-      editFirstName: "",
-      editLastName: "",
-      editEmail: "",
-      editAge: null,
-      editGender: "",
+      editFirstName: userDetail.firstName,
+      editLastName: userDetail.lastName,
+      editEmail: userDetail.email,
+      editAge: Number(userDetail.age),
+      editGender: userDetail.gender,
     },
     mode: "onChange",
     resolver: zodResolver(userEditReviewSchema),
@@ -35,15 +46,29 @@ export default function UserEditReview() {
 
   const onSubmit = async (data: userEditReviewData) => {
     const id = Number(userId);
-    console.log(data);
+    const item = {
+      id: id,
+      firstName: data.editFirstName,
+      lastName: data.editLastName,
+      email: data.editEmail,
+      age: data.editAge,
+      gender: data.editGender,
+    };
+
     try {
-      await userEdit.mutateAsync({ data, id });
+      await userEdit.mutateAsync({ item, id });
 
       handleCancel();
     } catch (error) {
       console.error(error);
     }
   };
+
+  const isEmailDup =
+    userDetail !== undefined
+      ? userDetail.email.trim().toLowerCase() ===
+        watch("editEmail").trim().toLowerCase()
+      : null;
 
   return (
     <form
@@ -53,7 +78,7 @@ export default function UserEditReview() {
       className="border box-border rounded-md p-2 md:h-120"
     >
       <header>
-        <span className="font-semibold">새 회원 등록</span>
+        <span className="font-semibold">회원 정보 수정</span>
       </header>
       <hr />
       <div className="flex flex-col gap-2.5 mb-2.5">
@@ -104,6 +129,10 @@ export default function UserEditReview() {
           {errors.editEmail ? (
             <span className="text-sm text-red-500 mt-0.5">
               {errors.editEmail.message}
+            </span>
+          ) : isEmailDup ? (
+            <span className="text-sm text-red-500 mt-0.5">
+              이미 등록된 이메일입니다.
             </span>
           ) : null}
         </div>
@@ -164,6 +193,11 @@ export default function UserEditReview() {
           ) : null}
         </div>
       </div>
+      {userEdit.isError ? (
+        <span className="text-sm text-red-500">
+          회원 정보 수정에 실패했습니다.
+        </span>
+      ) : null}
       <div className="flex justify-self-end gap-2">
         <button
           type="button"
@@ -178,7 +212,7 @@ export default function UserEditReview() {
           type="submit"
           className="border box-border rounded-md px-2 py-1 bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-          disabled={!isValid || isSubmitting}
+          disabled={!isValid || isSubmitting || isEmailDup || !isDirty}
         >
           {isSubmitting ? "저장중..." : "저장"}
         </button>

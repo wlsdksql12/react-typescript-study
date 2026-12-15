@@ -1,10 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { fetchPatchUserReview } from "./userReviewApi";
-import type {
-  userEditReviewData,
-  userListReviewData,
-  userReviewData,
-} from "./userReview.schema";
+import type { userListReviewData, userReviewData } from "./userReview.schema";
 
 export function useUserEditReview(id: number) {
   const queryClient = useQueryClient();
@@ -12,14 +8,8 @@ export function useUserEditReview(id: number) {
   const userEdit = useMutation({
     mutationKey: ["users", "detail", id],
     networkMode: "always",
-    mutationFn: async ({
-      data,
-      id,
-    }: {
-      data: userEditReviewData;
-      id: number;
-    }) => {
-      await fetchPatchUserReview({ data, id });
+    mutationFn: async ({ item, id }: { item: userReviewData; id: number }) => {
+      if (id < 1001) await fetchPatchUserReview({ item, id });
     },
     onSuccess: (_data, variables) => {
       console.log("variables", variables);
@@ -32,11 +22,11 @@ export function useUserEditReview(id: number) {
 
           return {
             ...oldUser,
-            firstName: variables.data.editFirstName,
-            lastName: variables.data.editLastName,
-            email: variables.data.editEmail,
-            age: variables.data.editAge,
-            gender: variables.data.editGender,
+            firstName: variables.item.firstName,
+            lastName: variables.item.lastName,
+            email: variables.item.email,
+            age: variables.item.age,
+            gender: variables.item.gender,
           };
         },
       );
@@ -48,11 +38,11 @@ export function useUserEditReview(id: number) {
           return prev.id === variables.id
             ? {
                 ...prev,
-                firstName: variables.data.editFirstName,
-                lastName: variables.data.editLastName,
-                email: variables.data.editEmail,
-                age: variables.data.editAge,
-                gender: variables.data.editGender,
+                firstName: variables.item.firstName,
+                lastName: variables.item.lastName,
+                email: variables.item.email,
+                age: variables.item.age,
+                gender: variables.item.gender,
               }
             : prev;
         });

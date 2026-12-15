@@ -10,6 +10,7 @@ export function useUserReview() {
     refetchOnWindowFocus: false,
     retry: false,
     queryFn: async ({ signal }) => {
+      // throw new Error("asdasd");
       const result = await fetchGetUserReview(signal);
 
       return result;

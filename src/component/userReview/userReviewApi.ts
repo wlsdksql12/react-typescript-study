@@ -2,7 +2,6 @@ import {
   userListReviewSchema,
   userReviewSchema,
   type userCreateReviewData,
-  type userEditReviewData,
   type userListReviewData,
   type userReviewData,
 } from "./userReview.schema";
@@ -77,10 +76,10 @@ export async function fetchPostUserReview(
 }
 
 export async function fetchPatchUserReview({
-  data,
+  item,
   id,
 }: {
-  data: userEditReviewData;
+  item: userReviewData;
   id: number;
 }) {
   const response = await fetch(`https://dummyjson.com/users/${id}`, {
@@ -88,7 +87,7 @@ export async function fetchPatchUserReview({
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(item),
   });
 
   if (!response.ok) {

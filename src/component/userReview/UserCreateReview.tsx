@@ -18,13 +18,14 @@ export default function UserCreateReview({ users }: UserCreateReviewProps) {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isValid, isSubmitting, isDirty },
   } = useForm({
     defaultValues: {
       firstName: "",
       lastName: "",
       email: "",
-      age: null,
+      age: 0,
       gender: "",
     },
     mode: "onChange",
@@ -62,6 +63,11 @@ export default function UserCreateReview({ users }: UserCreateReviewProps) {
       console.error(error);
     }
   };
+
+  const isEmailDup = users.data?.users.some(
+    (prev) =>
+      prev.email.trim().toLowerCase() === watch("email").trim().toLowerCase(),
+  );
 
   return (
     <form
@@ -122,6 +128,10 @@ export default function UserCreateReview({ users }: UserCreateReviewProps) {
           {errors.email ? (
             <span className="text-sm text-red-500 mt-0.5">
               {errors.email.message}
+            </span>
+          ) : isEmailDup ? (
+            <span className="text-sm text-red-500 mt-0.5">
+              이미 등록된 이메일입니다.
             </span>
           ) : null}
         </div>
@@ -201,7 +211,7 @@ export default function UserCreateReview({ users }: UserCreateReviewProps) {
           type="submit"
           className="border box-border rounded-md px-2 py-1 bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-          disabled={!isValid || isSubmitting}
+          disabled={!isValid || isSubmitting || isEmailDup}
         >
           {isSubmitting ? "회원 등록중..." : "회원 등록"}
         </button>

@@ -4,7 +4,7 @@ export const userReviewSchema = z.object({
   id: z.number(),
   firstName: z.string(),
   lastName: z.string(),
-  age: z.number().nullable(),
+  age: z.number().int(),
   gender: z.string(),
   email: z.email(),
 });
@@ -28,7 +28,7 @@ export const userCreateReviewSchema = z.object({
     .number()
     .min(18, "18세 이상부터 회원 등록이 가능합니다.")
     .max(100, "100세 이하까지 회원 등록이 가능합니다.")
-    .nullable(),
+    .int(),
   gender: z.string().trim().min(1, "성별을 선택해 주세요."),
 });
 
@@ -42,7 +42,7 @@ export const userEditReviewSchema = z.object({
     .number()
     .min(18, "18세 이상부터 회원 등록이 가능합니다.")
     .max(100, "100세 이하까지 회원 등록이 가능합니다.")
-    .nullable(),
+    .int(),
   editGender: z.string().trim().min(1, "성별을 선택해 주세요."),
 });
 
