@@ -34,7 +34,7 @@ function CounterControls() {
           id="changeCount"
           value={changeCount}
           type="number"
-          onChange={handleChangeCount}
+          onChange={(e) => setChangeCount(Math.max(0, Number(e.target.value)))}
           className="p-2 border box-border rounded-4xl"
           placeholder="1 이상의 정수를 입력하세요."
         />
@@ -42,11 +42,11 @@ function CounterControls() {
       <div className="flex justify-between items-center gap-2">
         <button
           type="button"
-          onClick={decrease(changeCount)}
+          onClick={() => decrease(changeCount)}
           className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
           disabled={count === 0}
         >
-          감소 -1
+          감소
         </button>
         <button
           type="button"
@@ -58,10 +58,10 @@ function CounterControls() {
         </button>
         <button
           type="button"
-          onClick={increase(changeCount)}
+          onClick={() => increase(changeCount)}
           className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
         >
-          증가 +1
+          증가
         </button>
       </div>
     </>
