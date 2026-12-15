@@ -18,7 +18,7 @@ export const useCounterStore = create<counterStore>()((set) => ({
 
   decrease: () => {
     set((state) => ({
-      count: state.count - 1,
+      count: Math.max(0, state.count - 1),
     }));
   },
 
