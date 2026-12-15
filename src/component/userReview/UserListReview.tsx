@@ -13,7 +13,7 @@ export default function UserListReview() {
     register,
     reset,
     watch,
-    formState: {},
+    formState: { isDirty },
   } = useForm({
     defaultValues: {
       searchKeyword: "",
@@ -68,7 +68,7 @@ export default function UserListReview() {
             onClick={() => reset()}
             className="border box-border rounded-md px-2 py-1 bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30"
-            disabled={users.isRefetching}
+            disabled={users.isRefetching || userDelete.isPending || !isDirty}
           >
             검색 초기화
           </button>
@@ -78,7 +78,7 @@ export default function UserListReview() {
           onClick={() => users.refetch()}
           className="border box-border rounded-md px-2 py-1 bg-blue-500 text-white border-blue-600 enabled:hover:cursor-pointer duration-300 enabled:hover:-translate-y-1
           focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-[#EFEFEF] disabled:text-black disabled:opacity-30 max-w-fit self-end"
-          disabled={users.isRefetching}
+          disabled={users.isRefetching || userDelete.isPending}
         >
           {users.isRefetching ? "서버 새로고침중..." : "서버 새로고침"}
         </button>
@@ -149,6 +149,11 @@ export default function UserListReview() {
                     {userDelete.isPending ? "삭제중..." : "삭제"}
                   </button>
                 </div>
+                {userDelete.isError && prev.id === userDelete.variables ? (
+                  <span className="font-semibold text-sm text-red-500">
+                    회원 정보 삭제에 실패했습니다.
+                  </span>
+                ) : null}
               </div>
             </div>
           ))

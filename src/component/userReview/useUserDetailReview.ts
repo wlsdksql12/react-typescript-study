@@ -11,6 +11,7 @@ export function useUserDetailReview(id: number) {
     gcTime: 300_000,
     refetchOnWindowFocus: false,
     retry: false,
+    networkMode: "always",
     queryFn: async ({ signal }) => {
       if (id < 1001) {
         const result = await fetchGetUserDetailReview(id, signal);
