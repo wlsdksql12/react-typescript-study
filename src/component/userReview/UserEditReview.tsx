@@ -65,10 +65,12 @@ export default function UserEditReview() {
   };
 
   const isEmailDup =
-    userDetail !== undefined
-      ? userDetail.email.trim().toLowerCase() ===
-        watch("editEmail").trim().toLowerCase()
-      : null;
+    users.data?.users.some(
+      (prev) =>
+        prev.id !== id &&
+        prev.email.trim().toLowerCase() ===
+          watch("editEmail").trim().toLowerCase(),
+    ) ?? false;
 
   return (
     <form
