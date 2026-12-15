@@ -12,6 +12,8 @@ export const useCounterStore = create<counterStore>()((set, get) => ({
   count: 0,
 
   increase: (item: number) => {
+    if (!Number.isInteger(item) || item <= 0) return;
+
     const currentCount = get().count;
 
     set({
@@ -20,6 +22,8 @@ export const useCounterStore = create<counterStore>()((set, get) => ({
   },
 
   decrease: (item: number) => {
+    if (!Number.isInteger(item) || item <= 0) return;
+
     const currentCount = get().count;
 
     set({
