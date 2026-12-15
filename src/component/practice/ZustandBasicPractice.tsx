@@ -12,6 +12,7 @@ function CounterDisplay() {
 }
 
 function CounterControls() {
+  const count = useCounterStore((state) => state.count);
   const increase = useCounterStore((state) => state.increase);
   const decrease = useCounterStore((state) => state.decrease);
   const reset = useCounterStore((state) => state.reset);
@@ -22,6 +23,7 @@ function CounterControls() {
         type="button"
         onClick={decrease}
         className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
+        disabled={count === 0}
       >
         감소 -1
       </button>
@@ -29,6 +31,7 @@ function CounterControls() {
         type="button"
         onClick={reset}
         className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
+        disabled={count === 0}
       >
         리셋
       </button>

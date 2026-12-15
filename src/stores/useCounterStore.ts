@@ -23,8 +23,6 @@ export const useCounterStore = create<counterStore>()((set) => ({
   },
 
   reset: () => {
-    set(() => ({
-      count: 0,
-    }));
+    set({ count: 0 });
   },
 }));
