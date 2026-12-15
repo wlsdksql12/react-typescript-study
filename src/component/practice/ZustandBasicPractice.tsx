@@ -7,7 +7,7 @@ function CounterDisplay() {
   return (
     <div className="border box-border rounded-md bg-black text-white flex flex-col p-2">
       <span className="text-center">현재 숫자</span>
-      <span className="text-center text-5xl">{count}</span>
+      <span className="text-center text-5xl">{count.toLocaleString("KR")}</span>
     </div>
   );
 }
@@ -17,12 +17,12 @@ function CounterControls() {
   const increase = useCounterStore((state) => state.increase);
   const decrease = useCounterStore((state) => state.decrease);
   const reset = useCounterStore((state) => state.reset);
-  const [changeCount, setChangeCount] = useState<number>(0);
+  const [changeCount, setChangeCount] = useState("");
 
-  const handleChangeCount = (event: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(event.target.value);
-    setChangeCount(Number(event.target.value));
-  };
+  const amount = Number(changeCount);
+
+  const isValid =
+    changeCount.trim() !== "" && Number.isInteger(amount) && amount > 0;
 
   return (
     <>
@@ -32,9 +32,9 @@ function CounterControls() {
         </label>
         <input
           id="changeCount"
-          value={changeCount}
+          value={changeCount ?? ""}
           type="number"
-          onChange={(e) => setChangeCount(Math.max(0, Number(e.target.value)))}
+          onChange={(e) => setChangeCount(e.target.value)}
           className="p-2 border box-border rounded-4xl"
           placeholder="1 이상의 정수를 입력하세요."
         />
@@ -42,9 +42,9 @@ function CounterControls() {
       <div className="flex justify-between items-center gap-2">
         <button
           type="button"
-          onClick={() => decrease(changeCount)}
+          onClick={() => decrease(amount)}
           className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
-          disabled={count === 0}
+          disabled={count === 0 || !isValid}
         >
           감소
         </button>
@@ -58,8 +58,9 @@ function CounterControls() {
         </button>
         <button
           type="button"
-          onClick={() => increase(changeCount)}
+          onClick={() => increase(amount)}
           className="border box-border rounded-4xl flex-1 enabled:hover:cursor-pointer"
+          disabled={!isValid}
         >
           증가
         </button>
@@ -75,7 +76,7 @@ function CounterDoubleDisplay() {
       <hr className="w-[inherit]" />
       <div className="flex justify-between items-center">
         <span>현재 숫자의 두 배</span>
-        <span>{doubleCount}</span>
+        <span>{doubleCount.toLocaleString("ko-KR")}</span>
       </div>
     </>
   );
