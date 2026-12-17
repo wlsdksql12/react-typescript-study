@@ -254,7 +254,7 @@ function App() {
           ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
           }
         >
-          Zustand 카운터
+          Zustand 화면 설정 관리
         </NavLink>
       </nav>
 

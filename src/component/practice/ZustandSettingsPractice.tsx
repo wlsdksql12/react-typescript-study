@@ -4,33 +4,36 @@ function SettingsPreview() {
   const settings = useSettingsStore((state) => state.settings);
 
   return (
-    <>
-      <div
-        className={`border-b box-border rounded-t-md p-4 ${
-          settings.theme === "dark"
-            ? "bg-black text-white border-[#E5E5E5]"
-            : "bg-white text-black"
-        } text-[${settings.fontSize}] text-sm text-[#CBCBCB] flex flex-1 flex-col gap-2.5 text-center h-auto`}
-        style={{ fontSize: settings.fontSize }}
-      >
-        화면 설정 미리보기
-        <span>안녕하세요. Zustand 실습입니다.</span>
-        <span className={`text-[${settings.fontSize}px]`}>
-          현재 설정에 따라 테마와 글자 크기가 변경됩니다.
+    <div
+      className={`border-b box-border rounded-t-md p-4 ${
+        settings.theme === "dark"
+          ? "bg-black text-white border-[#E5E5E5]"
+          : "bg-white text-black"
+      } text-[${settings.fontSize}] flex flex-1 flex-col gap-2.5 text-center h-auto`}
+      style={{ fontSize: settings.fontSize }}
+    >
+      화면 설정 미리보기
+      <span>안녕하세요. Zustand 실습입니다.</span>
+      <span>현재 설정에 따라 테마와 글자 크기가 변경됩니다.</span>
+    </div>
+  );
+}
+
+function SettingInfo() {
+  const settings = useSettingsStore((state) => state.settings);
+
+  return (
+    <div className="flex justify-between items-center border-b p-2">
+      <span>현재 설정</span>
+      <div className="flex gap-1.5">
+        <span className="border-0 box-border px-2 py-1 rounded-md bg-[#F1F0FF] text-[#5048BB]">
+          {settings.theme}
+        </span>
+        <span className="border-0 box-border px-2 py-1 rounded-md bg-[#F1F0FF] text-[#5048BB]">
+          {settings.fontSize}px
         </span>
       </div>
-      <div className="flex justify-between items-center border-b p-2">
-        <span>현재 설정</span>
-        <div className="flex gap-1.5">
-          <span className="border-0 box-border px-2 py-1 rounded-md bg-[#F1F0FF] text-[#5048BB]">
-            {settings.theme}
-          </span>
-          <span className="border-0 box-border px-2 py-1 rounded-md bg-[#F1F0FF] text-[#5048BB]">
-            {settings.fontSize}px
-          </span>
-        </div>
-      </div>
-    </>
+    </div>
   );
 }
 
@@ -99,10 +102,8 @@ function SettingsControls() {
 export default function ZustandSettingsPractice() {
   return (
     <div className="flex flex-col border box-border rounded-md w-full max-w-3xl gap-1.5">
-      {/* <header>
-        <h5>화면 설정 관리</h5>
-      </header> */}
       <SettingsPreview />
+      <SettingInfo />
       <SettingsControls />
     </div>
   );
