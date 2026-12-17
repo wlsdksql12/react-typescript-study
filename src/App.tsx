@@ -29,6 +29,7 @@ import UserDetailReview from "./component/userReview/UserDetailReview";
 import UserEditReview from "./component/userReview/UserEditReview";
 import ZustandBasicPractice from "./component/practice/ZustandBasicPractice";
 import ZustandSettingsPractice from "./component/practice/ZustandSettingsPractice";
+import ZustandTaskPractice from "./component/practice/ZustandTaskPractice";
 
 function Home() {
   return (
@@ -256,6 +257,15 @@ function App() {
         >
           Zustand 화면 설정 관리
         </NavLink>
+        <NavLink
+          to="zustand-tasks"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          Zustand 학습 목록 관리
+        </NavLink>
       </nav>
 
       <Routes>
@@ -328,6 +338,7 @@ function App() {
         </Route>
         <Route path="/zustand-basic" element={<ZustandBasicPractice />} />
         <Route path="/zustand-settings" element={<ZustandSettingsPractice />} />
+        <Route path="/zustand-tasks" element={<ZustandTaskPractice />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
