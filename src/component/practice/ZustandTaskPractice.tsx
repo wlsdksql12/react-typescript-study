@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { useTaskStore, type Task } from "../../stores/useTaskStore";
 import { faTrash } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -8,6 +8,7 @@ interface TaskItemProp {
 }
 
 function TaskSummary() {
+  console.log("TaskSummary 렌더링");
   const tasks = useTaskStore((state) => state.tasks);
   const completedTask = tasks.filter((prev) => prev.completed === true);
   const incompleteTask = tasks.filter((prev) => prev.completed === false);
@@ -47,6 +48,7 @@ function TaskSummary() {
 }
 
 function TaskCreateForm() {
+  console.log("TaskCreateForm 렌더링");
   const [newTask, setNewTask] = useState("");
   const createTask = useTaskStore((state) => state.addTask);
 
@@ -84,6 +86,7 @@ function TaskCreateForm() {
 }
 
 function TaskList() {
+  console.log("TaskList 렌더링");
   const tasks = useTaskStore((state) => state.tasks);
 
   return tasks.length === 0 ? (
@@ -93,7 +96,8 @@ function TaskList() {
   );
 }
 
-function TaskItem({ prev }: TaskItemProp) {
+const TaskItem = memo(function TaskItem({ prev }: TaskItemProp) {
+  console.log(`TaskItem ${prev.id}번 렌더링`);
   const toggleTask = useTaskStore((state) => state.toggleTask);
   const removeTask = useTaskStore((state) => state.removeTask);
 
@@ -119,9 +123,10 @@ function TaskItem({ prev }: TaskItemProp) {
       </button>
     </div>
   );
-}
+});
 
 export default function ZustandTaskPractice() {
+  console.log("ZustandTaskPractice 렌더링");
   return (
     <div className="border box-border rounded-md w-full max-w-3xl">
       <TaskSummary />
