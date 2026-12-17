@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useSettingsStore } from "../../stores/useSettingsStore";
 
 function SettingsPreview() {
@@ -9,14 +8,13 @@ function SettingsPreview() {
       <div
         className={`border-b box-border rounded-t-md p-4 ${
           settings.theme === "dark"
-            ? "bg-black text-white border=[#E5E5E5]"
+            ? "bg-black text-white border-[#E5E5E5]"
             : "bg-white text-black"
         } text-[${settings.fontSize}] text-sm text-[#CBCBCB] flex flex-1 flex-col gap-2.5 text-center h-auto`}
+        style={{ fontSize: settings.fontSize }}
       >
         화면 설정 미리보기
-        <span className={`text-[${settings.fontSize}px]`}>
-          안녕하세요. Zustand 실습입니다.
-        </span>
+        <span>안녕하세요. Zustand 실습입니다.</span>
         <span className={`text-[${settings.fontSize}px]`}>
           현재 설정에 따라 테마와 글자 크기가 변경됩니다.
         </span>
@@ -37,13 +35,12 @@ function SettingsPreview() {
 }
 
 function SettingsControls() {
-  const setttings = useSettingsStore((state) => state.settings);
+  const settings = useSettingsStore((state) => state.settings);
   const setTheme = useSettingsStore((state) => state.setTheme);
   const setFontSize = useSettingsStore((state) => state.setFontSize);
   const reset = useSettingsStore((state) => state.reset);
-  const [selectButton, setSelectButton] = useState(1);
 
-  const isValid = setttings.theme === "light" && setttings.fontSize === 16;
+  const isValid = settings.theme === "light" && settings.fontSize === 16;
 
   return (
     <div className="flex flex-col gap-2 p-2 ">
@@ -51,22 +48,16 @@ function SettingsControls() {
         <span>테마</span>
         <div className="flex gap-2">
           <button
-            onClick={() => {
-              setTheme("light");
-              setSelectButton(1);
-            }}
+            onClick={() => setTheme("light")}
             className={`border box-border rounded-md px-2 py-1 enabled:hover:cursor-pointer enabled:hover:bg-[#E5E5E5]
-            active:translate-y-0.5 ${selectButton === 1 ? "bg-gray-600 text-white" : ""}`}
+            active:translate-y-0.5 ${settings.theme === "light" ? "bg-gray-600 text-white" : ""}`}
           >
             라이트 모드
           </button>
           <button
-            onClick={() => {
-              setTheme("dark");
-              setSelectButton(2);
-            }}
+            onClick={() => setTheme("dark")}
             className={`border box-border rounded-md px-2 py-1 enabled:hover:cursor-pointer enabled:hover:bg-[#E5E5E5]
-            active:translate-y-0.5 ${selectButton === 2 ? "bg-gray-600 text-white" : ""}`}
+            active:translate-y-0.5 ${settings.theme === "dark" ? "bg-gray-600 text-white" : ""}`}
           >
             다크 모드
           </button>
@@ -80,19 +71,19 @@ function SettingsControls() {
               setFontSize(-2);
             }}
             className={`border box-border rounded-md px-2 py-1 enabled:hover:cursor-pointer enabled:hover:bg-[#E5E5E5]
-            enabeld:active:translate-y-0.5`}
-            disabled={setttings.fontSize === 12}
+            enabled:active:translate-y-0.5`}
+            disabled={settings.fontSize === 12}
           >
             -2 px
           </button>
-          <span className="font-semibold">{setttings.fontSize}px</span>
+          <span className="font-semibold">{settings.fontSize}px</span>
           <button
             onClick={() => {
               setFontSize(2);
             }}
             className={`border box-border rounded-md px-2 py-1 enabled:hover:cursor-pointer enabled:hover:bg-[#E5E5E5]
-            enabeld:active:translate-y-0.5`}
-            disabled={setttings.fontSize === 24}
+            enabled:active:translate-y-0.5`}
+            disabled={settings.fontSize === 24}
           >
             +2 px
           </button>
