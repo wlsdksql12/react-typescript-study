@@ -11,10 +11,13 @@ function TaskSummary() {
   const tasks = useTaskStore((state) => state.tasks);
   const completedTask = tasks.filter((prev) => prev.completed === true);
   const incompleteTask = tasks.filter((prev) => prev.completed === false);
-  const completion = Math.round((completedTask.length / tasks.length) * 100);
+  const completion =
+    tasks.length === 0
+      ? 0
+      : Math.round((completedTask.length / tasks.length) * 100);
 
   return (
-    <div className="bg-[#103D39] flex rounded-t-md p-3 w-full box-border">
+    <div className="bg-[#103D39] flex flex-col rounded-t-md p-3 w-full box-border">
       <div className="flex justify-between items-center flex-1">
         <ul className="flex gap-2 list-none pl-0">
           <li>
@@ -30,9 +33,14 @@ function TaskSummary() {
             <span className="text-white">{incompleteTask.length}</span>
           </li>
         </ul>
-        <span className="text-[#A6F1B6] font-semibold">
-          {isNaN(completion) ? 0 : completion}%
-        </span>
+        <span className="text-[#A6F1B6] font-semibold">{completion}%</span>
+      </div>
+
+      <div className="w-full h-2 bg-[#3C615E] rounded-full overflow-hidden">
+        <div
+          className="w-1/2 h-full bg-[#93E4BD] rounded-full duration-300"
+          style={{ width: `${completion}%` }}
+        />
       </div>
     </div>
   );
@@ -42,8 +50,18 @@ function TaskCreateForm() {
   const [newTask, setNewTask] = useState("");
   const createTask = useTaskStore((state) => state.addTask);
 
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    createTask(newTask.trim());
+    setNewTask("");
+  };
+
   return (
-    <div className="border-0 box-border p-2 flex flex-col gap-2">
+    <form
+      onSubmit={handleSubmit}
+      className="border-0 box-border p-2 flex flex-col gap-2"
+    >
       <span className="font-semibold">새 학습 항목</span>
       <div className="flex justify-between items-center gap-2">
         <input
@@ -53,11 +71,7 @@ function TaskCreateForm() {
           placeholder="학습한 내용을 입력하세요"
         />
         <button
-          type="button"
-          onClick={() => {
-            createTask(newTask);
-            setNewTask("");
-          }}
+          type="submit"
           className="px-3.5 py-2 border box-border rounded-md bg-[#066654] text-white enabled:hover:cursor-pointer enabled:hover:bg-[#044C40]
           disabled:opacity-30"
           disabled={newTask.trim().length === 0}
@@ -65,14 +79,18 @@ function TaskCreateForm() {
           + 추가
         </button>
       </div>
-    </div>
+    </form>
   );
 }
 
 function TaskList() {
   const tasks = useTaskStore((state) => state.tasks);
 
-  return tasks.map((prev) => <TaskItem prev={prev} key={prev.id} />);
+  return tasks.length === 0 ? (
+    <p className="text-center">등록된 학습 항목이 없습니다.</p>
+  ) : (
+    tasks.map((prev) => <TaskItem prev={prev} key={prev.id} />)
+  );
 }
 
 function TaskItem({ prev }: TaskItemProp) {

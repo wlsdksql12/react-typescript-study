@@ -43,9 +43,8 @@ export const useTaskStore = create<TaskStore>((set, get) => ({
 
     set((state) => ({
       tasks: [...state.tasks, item],
+      nextId: state.nextId + 1,
     }));
-
-    set((state) => ({ nextId: state.nextId + 1 }));
   },
 
   toggleTask: (id: number) => {
