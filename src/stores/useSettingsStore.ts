@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 type Theme = "light" | "dark";
 
@@ -14,36 +15,43 @@ interface SettingsStore {
   reset: () => void;
 }
 
-export const useSettingsStore = create<SettingsStore>()((set, get) => ({
-  settings: {
-    theme: "light",
-    fontSize: 16,
-  },
-
-  setTheme: (theme) => {
-    set((state) => ({
-      settings: {
-        ...state.settings,
-        theme: theme,
-      },
-    }));
-  },
-
-  setFontSize: (fontSize) => {
-    set((state) => ({
-      settings: {
-        ...state.settings,
-        fontSize: get().settings.fontSize + fontSize,
-      },
-    }));
-  },
-
-  reset: () => {
-    set(() => ({
+export const useSettingsStore = create<SettingsStore>()(
+  persist(
+    (set, get) => ({
       settings: {
         theme: "light",
         fontSize: 16,
       },
-    }));
-  },
-}));
+
+      setTheme: (theme) => {
+        set((state) => ({
+          settings: {
+            ...state.settings,
+            theme: theme,
+          },
+        }));
+      },
+
+      setFontSize: (fontSize) => {
+        set((state) => ({
+          settings: {
+            ...state.settings,
+            fontSize: get().settings.fontSize + fontSize,
+          },
+        }));
+      },
+
+      reset: () => {
+        set(() => ({
+          settings: {
+            theme: "light",
+            fontSize: 16,
+          },
+        }));
+      },
+    }),
+    {
+      name: "study-settings",
+    },
+  ),
+);
