@@ -14,9 +14,7 @@ export default function CartPractice() {
       <div className="flex justify-between items-center border-b box-border py-2">
         <span className="font-semibold">상품 목록</span>
         <span className="">
-          {cartProducts.isError
-            ? ""
-            : `${cartProducts.data?.products.length}개`}
+          {cartProducts.isSuccess && `${cartProducts.data.products.length}개`}
         </span>
       </div>
       <div>
@@ -24,7 +22,7 @@ export default function CartPractice() {
           <p>상품을 불러오는 중입니다.</p>
         ) : cartProducts.isError ? (
           <div className="flex flex-col flex-1 justify-center items-center">
-            <p>상품을 불러오지 못했습니다.</p>
+            <p>{cartProducts.error.message}</p>
             <button
               type="button"
               onClick={() => cartProducts.refetch()}

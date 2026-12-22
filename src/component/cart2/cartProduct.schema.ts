@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const cartProduct = z.object({
-  id: z.number(),
-  title: z.string(),
-  category: z.string(),
-  price: z.number(),
-  stock: z.number(),
+  id: z.number().min(1).int(),
+  title: z.string().trim().min(1),
+  category: z.string().trim().min(1),
+  price: z.number().int().multipleOf(0.01),
+  stock: z.number().int(),
 });
 
 export type cartProductData = z.infer<typeof cartProduct>;

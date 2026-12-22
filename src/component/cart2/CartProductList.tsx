@@ -13,7 +13,7 @@ export default function CartProductList({ prev }: CartProductListProp) {
         </span>
       </div>
       <div className="whitespace-nowrap shrink-0">
-        <span>${prev.price} </span>
+        <span>${prev.price.toFixed(2)} </span>
         <span
           className={`px-2 py-1 border-0 box-border rounded-md ${prev.stock <= 0 ? "bg-[#FFEDE0] text-[#923914]" : "bg-[#E5F5EC] text-[#22563F]"}
           `}

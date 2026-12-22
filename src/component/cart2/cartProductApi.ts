@@ -6,14 +6,14 @@ export async function fetchGetcartProduct(signal: AbortSignal) {
   });
 
   if (!response.ok) {
-    throw new Error("HTTP GET 요청 요류");
+    throw new Error("상품을 불러오지 못했습니다.");
   }
 
   const result: unknown = await response.json();
 
   const parsed = cartProducts.safeParse(result);
   if (!parsed.success) {
-    throw new Error("데이터 타입 검증 실패");
+    throw new Error("상품 데이터 형식이 올바르지 않습니다.");
   }
 
   return parsed.data;
