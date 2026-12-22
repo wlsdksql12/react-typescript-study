@@ -14,11 +14,13 @@ export const useCartStore = create<CartStore>()((set, get) => ({
   cartItems: [],
 
   addToCart: (productId, qty) => {
-    if (
-      get().cartItems.find((prev) => prev.productId)?.quantity === qty ||
-      qty === 0
-    )
-      return;
+    const quantity = get().cartItems.find(
+      (prev) => prev.productId === productId,
+    )?.quantity;
+
+    if (quantity === undefined) return;
+
+    if (quantity >= qty || qty === 0) return;
 
     const items = {
       productId: productId,
@@ -32,7 +34,7 @@ export const useCartStore = create<CartStore>()((set, get) => ({
     set((state) => ({
       cartItems: check
         ? get().cartItems.map((prev) =>
-            prev.productId === productId
+            prev.productId >= productId
               ? { ...prev, quantity: prev.quantity + 1 }
               : prev,
           )
