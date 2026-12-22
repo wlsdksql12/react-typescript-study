@@ -5,7 +5,7 @@ export const cartProduct = z.object({
   title: z.string().trim().min(1),
   category: z.string().trim().min(1),
   price: z.number().nonnegative().multipleOf(0.01),
-  stock: z.number().nonnegative(),
+  stock: z.number().int().nonnegative(),
 });
 
 export type cartProductData = z.infer<typeof cartProduct>;

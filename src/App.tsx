@@ -274,7 +274,7 @@ function App() {
           ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
           }
         >
-          상품 목록 조회 시스템
+          장바구니 관리
         </NavLink>
       </nav>
 
