@@ -18,9 +18,9 @@ export const useCartStore = create<CartStore>()((set, get) => ({
       (prev) => prev.productId === productId,
     )?.quantity;
 
-    if (quantity === undefined) return;
+    if (qty <= 0) return;
 
-    if (quantity >= qty || qty === 0) return;
+    if (quantity !== undefined && quantity >= qty) return;
 
     const items = {
       productId: productId,
@@ -34,7 +34,7 @@ export const useCartStore = create<CartStore>()((set, get) => ({
     set((state) => ({
       cartItems: check
         ? get().cartItems.map((prev) =>
-            prev.productId >= productId
+            prev.productId === productId
               ? { ...prev, quantity: prev.quantity + 1 }
               : prev,
           )
