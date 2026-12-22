@@ -11,10 +11,10 @@ export const cartProduct = z.object({
 export type cartProductData = z.infer<typeof cartProduct>;
 
 export const cartProducts = z.object({
-  limit: z.number().nonnegative(),
+  limit: z.number().int().nonnegative(),
   products: z.array(cartProduct),
-  skip: z.number().nonnegative(),
-  total: z.number().nonnegative(),
+  skip: z.number().int().nonnegative(),
+  total: z.number().int().nonnegative(),
 });
 
 export type cartProductsData = z.infer<typeof cartProducts>;
