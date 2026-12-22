@@ -30,6 +30,7 @@ import UserEditReview from "./component/userReview/UserEditReview";
 import ZustandBasicPractice from "./component/practice/ZustandBasicPractice";
 import ZustandSettingsPractice from "./component/practice/ZustandSettingsPractice";
 import ZustandTaskPractice from "./component/practice/ZustandTaskPractice";
+import CartPractice from "./component/cart2/CartPractice";
 
 function Home() {
   return (
@@ -266,6 +267,15 @@ function App() {
         >
           Zustand 학습 목록 관리
         </NavLink>
+        <NavLink
+          to="zustand-cart"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          상품 목록 조회 시스템
+        </NavLink>
       </nav>
 
       <Routes>
@@ -339,6 +349,7 @@ function App() {
         <Route path="/zustand-basic" element={<ZustandBasicPractice />} />
         <Route path="/zustand-settings" element={<ZustandSettingsPractice />} />
         <Route path="/zustand-tasks" element={<ZustandTaskPractice />} />
+        <Route path="/zustand-cart" element={<CartPractice />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
