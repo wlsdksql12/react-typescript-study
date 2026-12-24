@@ -9,12 +9,14 @@ interface CartProductListProp {
 export const CartProductList = memo(function CartProductList({
   prev,
 }: CartProductListProp) {
-  const cartItems = useCartStore((prev) => prev.cartItems);
   const addCartItem = useCartStore((prev) => prev.addToCart);
 
-  const item_qty =
-    cartItems.find((item) => item.productId === prev.id)?.quantity ?? 0;
+  const item_qty = useCartStore(
+    (state) =>
+      state.cartItems.find((item) => item.productId === prev.id)?.quantity ?? 0,
+  );
 
+  console.log(`${prev.id} 리렌더링`);
   return (
     <div className="flex justify-between items-center border-b">
       <div className="py-4 flex flex-col gap-1.5">

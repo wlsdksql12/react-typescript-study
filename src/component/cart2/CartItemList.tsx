@@ -3,17 +3,18 @@ import type { cartProductData } from "./cartProduct.schema";
 
 interface CartItemListProp {
   cartProductList: cartProductData[] | undefined;
+  isPending: boolean;
 }
 
-export default function CartItemList({ cartProductList }: CartItemListProp) {
+export default function CartItemList({
+  cartProductList,
+  isPending,
+}: CartItemListProp) {
   const cartItems = useCartStore((state) => state.cartItems);
   const cartList = cartProductList?.filter((prev) =>
     cartItems.find((item) => item.productId === prev.id),
   );
 
-  console.log(cartProductList);
-  console.log(cartItems);
-  console.log(cartList);
   return (
     <div className="border box-border rounded-md w-full md:max-w-96 p-4">
       <div className="flex justify-between items-center p-2 border-b box-border">
@@ -25,11 +26,11 @@ export default function CartItemList({ cartProductList }: CartItemListProp) {
           <p className="flex flex-1 justify-center items-center">
             장바구니가 비어 있습니다.
           </p>
-        ) : cartItems.length !== 0 && cartProductList === undefined ? (
+        ) : isPending ? (
           <p className="flex flex-1 justify-center items-center">
             상품 정보를 불러오는 중입니다.
           </p>
-        ) : cartList === undefined || cartItems.length !== 0 ? (
+        ) : cartList === undefined || cartList.length === 0 ? (
           <p className="flex flex-1 justify-center items-center">
             상품 정보를 표시할 수 없습니다.
           </p>
