@@ -45,31 +45,31 @@ export const useCartStore = create<CartStore>()((set, get) => ({
     }));
   },
 
-  increaseQuantity: (id, quantity) => {
-    const newCartItems = get().cartItems.map((prev) =>
-      prev.productId === id
-        ? prev.quantity >= quantity
-          ? prev
-          : { ...prev, quantity: prev.quantity + 1 }
-        : prev,
-    );
+  increaseQuantity: (id, stock) => {
+    const target = get().cartItems.find((prev) => prev.productId === id);
 
-    set(() => ({
-      cartItems: newCartItems,
+    if (target === undefined) return;
+
+    if (target.quantity >= stock) return;
+
+    set((state) => ({
+      cartItems: state.cartItems.map((prev) =>
+        prev.productId === id ? { ...prev, quantity: prev.quantity + 1 } : prev,
+      ),
     }));
   },
 
   decreaseQuantity: (id) => {
-    const newCartItems = get().cartItems.map((prev) =>
-      prev.productId === id
-        ? prev.quantity <= 1
-          ? prev
-          : { ...prev, quantity: prev.quantity - 1 }
-        : prev,
-    );
+    const target = get().cartItems.find((prev) => prev.productId === id);
 
-    set(() => ({
-      cartItems: newCartItems,
+    if (target === undefined) return;
+
+    if (target.quantity <= 1) return;
+
+    set((state) => ({
+      cartItems: state.cartItems.map((prev) =>
+        prev.productId === id ? { ...prev, quantity: prev.quantity - 1 } : prev,
+      ),
     }));
   },
 
@@ -77,6 +77,7 @@ export const useCartStore = create<CartStore>()((set, get) => ({
     const newCartItems = get().cartItems.filter(
       (prev) => prev.productId !== id,
     );
+
     set(() => ({
       cartItems: newCartItems,
     }));
