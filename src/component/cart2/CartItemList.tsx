@@ -38,61 +38,108 @@ export default function CartItemList({
             상품 정보를 표시할 수 없습니다.
           </p>
         ) : (
-          cartList.map((prev) => (
-            <div
-              key={prev.id}
-              className="flex flex-col gap-2.5 border-b box-border px-1 py-3"
-            >
-              <div className="flex justify-between items-center">
-                <span>{prev.title}</span>
-                <button
-                  type="button"
-                  onClick={() => removeCartItem(prev.id)}
-                  className="border-0 box-border bg-transparent rounded-md enabled:hover:cursor-pointer enabled:hover:bg-[#FFF0EB] enabled:hover:text-[#A03A28]
-                  p-1"
+          <>
+            <div className="md:h-96 md:overflow-scroll md:scrollbar-none md:[&::-webkit-scrollbar]:hidden mb-2.5">
+              {cartList.map((prev) => (
+                <div
+                  key={prev.id}
+                  className="flex flex-col gap-2.5 border-b box-border px-1 py-3"
                 >
-                  삭제
-                </button>
-              </div>
+                  <div className="flex justify-between items-center">
+                    <div className="flex flex-col">
+                      <span className="font-semibold">{prev.title}</span>
+                      <span className="text-sm">
+                        단가 ${prev.price.toFixed(2)}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeCartItem(prev.id)}
+                      className="border-0 box-border bg-transparent rounded-md enabled:hover:cursor-pointer enabled:hover:bg-[#FFF0EB] enabled:hover:text-[#A03A28]
+                  p-1"
+                    >
+                      삭제
+                    </button>
+                  </div>
 
-              <div className="flex justify-between items-center">
-                <span>단가 ${prev.price.toFixed(2)}</span>
-                <div className="flex justify-between items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => decreaseQuantity(prev.id)}
-                    className="border border-[#DCE5E0] box-border rounded-md px-2.5 py-1.5 enabled:hover:bg-[#E9F3EC] enabled:hover:border-[#E4EEE8]
+                  <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => decreaseQuantity(prev.id)}
+                        className="border border-[#DCE5E0] box-border rounded-md px-2.5 py-1.5 enabled:hover:bg-[#E9F3EC] enabled:hover:border-[#E4EEE8]
                     enabled:hover:cursor-pointer disabled:bg-[#EDF0EE] disabled:border-[#EDF1EF] disabled:opacity-30 disabled:cursor-not-allowed"
-                    disabled={
-                      (cartItems.find((item) => item.productId === prev.id)
-                        ?.quantity ?? 0) <= 1
-                    }
-                  >
-                    ━
-                  </button>
-                  <span>
-                    {
-                      cartItems.find((item) => item.productId === prev.id)
-                        ?.quantity
-                    }
-                    개
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => increaseQuantity(prev.id, prev.stock)}
-                    className="border border-[#DCE5E0] box-border rounded-md px-2.5 py-1.5 enabled:hover:bg-[#E9F3EC] enabled:hover:border-[#E4EEE8]
+                        disabled={
+                          (cartItems.find((item) => item.productId === prev.id)
+                            ?.quantity ?? 0) <= 1
+                        }
+                      >
+                        ━
+                      </button>
+                      <span>
+                        {
+                          cartItems.find((item) => item.productId === prev.id)
+                            ?.quantity
+                        }
+                        개
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => increaseQuantity(prev.id, prev.stock)}
+                        className="border border-[#DCE5E0] box-border rounded-md px-2.5 py-1.5 enabled:hover:bg-[#E9F3EC] enabled:hover:border-[#E4EEE8]
                     enabled:hover:cursor-pointer disabled:bg-[#EDF0EE] disabled:border-[#EDF1EF] disabled:opacity-30 disabled:cursor-not-allowed"
-                    disabled={
-                      (cartItems.find((item) => item.productId === prev.id)
-                        ?.quantity ?? 0) >= prev.stock
-                    }
-                  >
-                    ╋
-                  </button>
+                        disabled={
+                          (cartItems.find((item) => item.productId === prev.id)
+                            ?.quantity ?? 0) >= prev.stock
+                        }
+                      >
+                        ╋
+                      </button>
+                    </div>
+                    <span className="text-sm">
+                      소계{" "}
+                      <span className="font-semibold">
+                        $
+                        {cartItems
+                          .filter((item) => item.productId === prev.id)
+                          .reduce((acc, cur) => {
+                            return acc + cur.quantity * prev.price;
+                          }, 0)}
+                      </span>
+                    </span>
+                  </div>
                 </div>
+              ))}
+            </div>
+            <div className="p-2 border box-border rounded-md bg-[#133F36]">
+              <div className="flex justify-between items-center">
+                <span className="text-[#E0EEE7]">전체 수량</span>
+                <span className="text-white">
+                  {cartItems.reduce((acc, cur) => {
+                    return acc + cur.quantity;
+                  }, 0)}
+                  개
+                </span>
+              </div>
+              <hr className="" />
+              <div className="flex justify-between items-center">
+                <span className="text-[#E0EEE7]">전체 금액</span>
+                <span className="text-[#C0F6CE] text-[20px] font-semibold">
+                  $
+                  {cartItems
+                    .reduce((acc, cur) => {
+                      return (
+                        acc +
+                        cur.quantity *
+                          (cartList.find((prev) => prev.id === cur.productId)
+                            ?.price ?? 0)
+                      );
+                    }, 0)
+                    .toFixed(2)}
+                </span>
               </div>
             </div>
-          ))
+          </>
         )}
       </div>
     </div>
