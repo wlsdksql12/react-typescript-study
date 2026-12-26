@@ -19,6 +19,7 @@ export default function CartItemList({
   const removeCartItem = useCartStore((state) => state.removeCartItem);
 
   const totalPrice = () => {
+    if (cartItems.length === 0) return "$0.00";
     if (isPending) return "계산중";
 
     const total = cartItems.reduce<number | undefined>((acc, cur) => {
@@ -32,7 +33,7 @@ export default function CartItemList({
 
     if (total === undefined) return "계산불가";
 
-    return "$" + total?.toFixed(2);
+    return "$" + total.toFixed(2);
   };
 
   return (
