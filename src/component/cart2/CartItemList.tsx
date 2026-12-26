@@ -24,7 +24,7 @@ export default function CartItemList({
         <span className="font-semibold">장바구니</span>
         <span className="text-sm">{cartItems.length}종류</span>
       </div>
-      <div className="flex flex-col h-full">
+      <div className="flex flex-col md:h-96">
         {cartItems.length === 0 ? (
           <p className="flex flex-1 justify-center items-center">
             장바구니가 비어 있습니다.
@@ -104,43 +104,44 @@ export default function CartItemList({
                           .filter((item) => item.productId === prev.id)
                           .reduce((acc, cur) => {
                             return acc + cur.quantity * prev.price;
-                          }, 0)}
+                          }, 0)
+                          .toFixed(2)}
                       </span>
                     </span>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="p-2 border box-border rounded-md bg-[#133F36]">
-              <div className="flex justify-between items-center">
-                <span className="text-[#E0EEE7]">전체 수량</span>
-                <span className="text-white">
-                  {cartItems.reduce((acc, cur) => {
-                    return acc + cur.quantity;
-                  }, 0)}
-                  개
-                </span>
-              </div>
-              <hr className="" />
-              <div className="flex justify-between items-center">
-                <span className="text-[#E0EEE7]">전체 금액</span>
-                <span className="text-[#C0F6CE] text-[20px] font-semibold">
-                  $
-                  {cartItems
-                    .reduce((acc, cur) => {
-                      return (
-                        acc +
-                        cur.quantity *
-                          (cartList.find((prev) => prev.id === cur.productId)
-                            ?.price ?? 0)
-                      );
-                    }, 0)
-                    .toFixed(2)}
-                </span>
-              </div>
-            </div>
           </>
         )}
+      </div>
+      <div className="p-2 border box-border rounded-md bg-[#133F36]">
+        <div className="flex justify-between items-center">
+          <span className="text-[#E0EEE7]">전체 수량</span>
+          <span className="text-white">
+            {cartItems.reduce((acc, cur) => {
+              return acc + cur.quantity;
+            }, 0)}
+            개
+          </span>
+        </div>
+        <hr className="" />
+        <div className="flex justify-between items-center">
+          <span className="text-[#E0EEE7]">전체 금액</span>
+          <span className="text-[#C0F6CE] text-[20px] font-semibold">
+            $
+            {cartItems
+              .reduce((acc, cur) => {
+                return (
+                  acc +
+                  cur.quantity *
+                    (cartList?.find((prev) => prev.id === cur.productId)
+                      ?.price ?? 0)
+                );
+              }, 0)
+              .toFixed(2)}
+          </span>
+        </div>
       </div>
     </div>
   );
