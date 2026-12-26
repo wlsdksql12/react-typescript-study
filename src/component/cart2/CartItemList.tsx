@@ -36,6 +36,29 @@ export default function CartItemList({
     return "$" + total.toFixed(2);
   };
 
+  const checkStock = (id: number, stock: number) => {
+    const item = cartItems.find((prev) => prev.productId === id);
+
+    if (item === undefined) return false;
+
+    if (stock === 0) {
+      return (
+        <p className="text-sm text-center text-red-500">
+          현재 품절된 상품입니다.
+        </p>
+      );
+    } else if (item.quantity > stock) {
+      return (
+        <p className="text-sm text-center text-red-500">
+          현재 재고는 {stock}입니다. 수량을 {item.quantity - stock}개 줄여
+          주세요.
+        </p>
+      );
+    }
+
+    return false;
+  };
+
   return (
     <div className="border box-border rounded-md w-full md:max-w-96 p-4">
       <div className="flex justify-between items-center p-2 border-b box-border">
@@ -127,6 +150,7 @@ export default function CartItemList({
                       </span>
                     </span>
                   </div>
+                  {checkStock(prev.id, prev.stock)}
                 </div>
               ))}
             </div>
