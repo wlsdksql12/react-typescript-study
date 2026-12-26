@@ -18,6 +18,23 @@ export default function CartItemList({
   const decreaseQuantity = useCartStore((state) => state.decreaseQuantity);
   const removeCartItem = useCartStore((state) => state.removeCartItem);
 
+  const totalPrice = () => {
+    if (isPending) return "계산중";
+
+    const total = cartItems.reduce<number | undefined>((acc, cur) => {
+      const price = cartList?.find((prev) => prev.id === cur.productId)?.price;
+
+      if (acc === undefined) return undefined;
+      if (price === undefined) return undefined;
+
+      return acc + cur.quantity * price;
+    }, 0);
+
+    if (total === undefined) return "계산불가";
+
+    return "$" + total?.toFixed(2);
+  };
+
   return (
     <div className="border box-border rounded-md w-full md:max-w-96 p-4">
       <div className="flex justify-between items-center p-2 border-b box-border">
@@ -129,17 +146,7 @@ export default function CartItemList({
         <div className="flex justify-between items-center">
           <span className="text-[#E0EEE7]">전체 금액</span>
           <span className="text-[#C0F6CE] text-[20px] font-semibold">
-            $
-            {cartItems
-              .reduce((acc, cur) => {
-                return (
-                  acc +
-                  cur.quantity *
-                    (cartList?.find((prev) => prev.id === cur.productId)
-                      ?.price ?? 0)
-                );
-              }, 0)
-              .toFixed(2)}
+            {totalPrice()}
           </span>
         </div>
       </div>
