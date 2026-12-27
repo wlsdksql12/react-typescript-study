@@ -16,7 +16,6 @@ export const CartProductList = memo(function CartProductList({
       state.cartItems.find((item) => item.productId === prev.id)?.quantity ?? 0,
   );
 
-  console.log(`${prev.id} 리렌더링`);
   return (
     <div className="flex justify-between items-center border-b">
       <div className="py-4 flex flex-col gap-1.5">
