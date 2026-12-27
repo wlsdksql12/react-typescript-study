@@ -11,6 +11,10 @@ export function useCartProducts() {
     queryFn: async ({ signal }) => {
       const result = await fetchGetcartProduct(signal);
 
+      result.products = result.products.map((prev) =>
+        prev.id === 20 ? { ...prev, stock: 0 } : prev,
+      );
+
       return result;
     },
   });
