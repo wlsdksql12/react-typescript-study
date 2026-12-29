@@ -31,6 +31,7 @@ import ZustandBasicPractice from "./component/practice/ZustandBasicPractice";
 import ZustandSettingsPractice from "./component/practice/ZustandSettingsPractice";
 import ZustandTaskPractice from "./component/practice/ZustandTaskPractice";
 import CartPractice from "./component/cart2/CartPractice";
+import WishlistPractice from "./component/wishlist/WishlistPractice";
 
 function Home() {
   return (
@@ -276,6 +277,15 @@ function App() {
         >
           장바구니 관리
         </NavLink>
+        <NavLink
+          to="wishlist"
+          className={({ isActive }) =>
+            `no-underline px-3 py-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2
+          ${isActive ? "bg-[#2563eb] text-white" : "text-black hover:text-blue-500"}`
+          }
+        >
+          상품 찜하기 시스템
+        </NavLink>
       </nav>
 
       <Routes>
@@ -350,6 +360,7 @@ function App() {
         <Route path="/zustand-settings" element={<ZustandSettingsPractice />} />
         <Route path="/zustand-tasks" element={<ZustandTaskPractice />} />
         <Route path="/zustand-cart" element={<CartPractice />} />
+        <Route path="/wishlist" element={<WishlistPractice />} />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
