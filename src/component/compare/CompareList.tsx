@@ -21,9 +21,9 @@ export default function CompareList({
 
   const reset = useCompareStore((state) => state.reset);
 
-  const productList = products.data?.products.filter((prev) =>
-    productIds.find((item) => prev.id === item),
-  );
+  const productList = productIds
+    .map((id) => products.data?.products.find((product) => product.id === id))
+    .filter((product) => product !== undefined);
 
   const handleReset = () => {
     reset();
@@ -47,6 +47,7 @@ export default function CompareList({
             onClick={handleReset}
             className="border box-border rounded-md bg-white border-[#CEDAD6] px-2 py-1 enabled:hover:cursor-pointer enabled:hover:bg-[#EEF6F2] enabled:hover:border-[#7DA59A]
             enabled:active:translate-y-0.5"
+            disabled={productIds.length === 0}
           >
             전체 해제
           </button>
@@ -81,7 +82,7 @@ export default function CompareList({
                       <i className="inline-block bg-black rounded-[100%] h-0.75 w-0.75 "></i>
                       {product.title}
                     </span>
-                    <span className="text-sm">${product.price}</span>
+                    <span className="text-sm">${product.price.toFixed(2)}</span>
                   </div>
                   <button
                     type="button"

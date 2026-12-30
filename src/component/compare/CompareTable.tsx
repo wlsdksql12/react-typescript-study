@@ -5,7 +5,6 @@ interface CompareTableProps {
 }
 
 export default function CompareTable({ productList }: CompareTableProps) {
-  console.log(productList);
   return (
     <div className="p-4">
       <span className="text-[18px] font-semibold border-0 box-border mb-2.5">
@@ -22,7 +21,7 @@ export default function CompareTable({ productList }: CompareTableProps) {
           <div key={prev.id} className="flex flex-col flex-1 text-center">
             <span className="bg-[#F0F6F3] text-[#1D7A67] p-1">{prev.id}번</span>
             <span className="text-[12px] h-14">{prev.title}</span>
-            <span className="text-sm">${prev.price}</span>
+            <span className="text-sm">${prev.price.toFixed(2)}</span>
             <span className="text-sm">
               {prev.stock === 0 ? "품절" : `${prev.stock}개`}
             </span>

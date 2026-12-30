@@ -1,21 +1,26 @@
 import { useCompareStore } from "../../stores/useCompareStore";
 import type { compareProductData } from "./compare.schema";
 import { MAX_COMPARE_COUNT } from "./compareConstants";
+import { memo } from "react";
 
 interface CompareProductItemProps {
   prev: compareProductData;
-  productIds: number[];
 }
 
-export default function CompareProductItem({
+export const CompareProductItem = memo(function CompareProductItem({
   prev,
-  productIds,
 }: CompareProductItemProps) {
-  const productId = useCompareStore((state) => state.prductIds).find(
-    (item) => item === prev.id,
+  const productId = useCompareStore((state) =>
+    state.productIds.find((item) => item === prev.id),
   );
   const addRemoveProductIds = useCompareStore(
     (state) => state.addRemoveProductIds,
+  );
+
+  const disabled = useCompareStore(
+    (state) =>
+      !state.productIds.includes(prev.id) &&
+      state.productIds.length >= MAX_COMPARE_COUNT,
   );
   return (
     <div className="flex justify-between items-center p-2 border-t ">
@@ -48,13 +53,11 @@ export default function CompareProductItem({
                 ? "bg-[#E7F6EE] border-[#9ECFBB] text-[#619484] enabled:hover:bg-[#D7F0E3] enabled:hover:border-[#BEDBCF] enabled:hover:text-[#125A44]"
                 : "bg-white border-[#C7D5D0] enabled:hover:bg-[#EEF6F2] enabled:hover:border-[#BDD2CC] disabled:opacity-30 disabled:cursor-not-allowed"
             }`}
-          disabled={
-            productId === undefined && productIds.length >= MAX_COMPARE_COUNT
-          }
+          disabled={disabled}
         >
           {productId !== undefined ? "선택 해제" : "비교 선택"}
         </button>
       </div>
     </div>
   );
-}
+});

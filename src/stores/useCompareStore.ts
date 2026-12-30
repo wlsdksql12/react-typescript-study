@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { MAX_COMPARE_COUNT } from "../component/compare/compareConstants";
 
 interface CompareStore {
-  prductIds: number[];
+  productIds: number[];
   addRemoveProductIds: (id: number) => void;
   reset: () => void;
 }
@@ -10,23 +11,25 @@ interface CompareStore {
 export const useCompareStore = create<CompareStore>()(
   persist(
     (set, get) => ({
-      prductIds: [],
+      productIds: [],
 
       addRemoveProductIds: (id: number) => {
-        if (get().prductIds.includes(id)) {
+        if (get().productIds.length >= MAX_COMPARE_COUNT) return;
+
+        if (get().productIds.includes(id)) {
           return set(() => ({
-            prductIds: get().prductIds.filter((prev) => prev !== id),
+            productIds: get().productIds.filter((prev) => prev !== id),
           }));
         }
 
         return set((state) => ({
-          prductIds: [...state.prductIds, id],
+          productIds: [...state.productIds, id],
         }));
       },
 
       reset: () => {
         return set(() => ({
-          prductIds: [],
+          productIds: [],
         }));
       },
     }),
@@ -34,7 +37,7 @@ export const useCompareStore = create<CompareStore>()(
     {
       name: "study-compare",
       partialize: (state) => ({
-        prductIds: state.prductIds,
+        prductIds: state.productIds,
       }),
     },
   ),

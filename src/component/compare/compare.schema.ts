@@ -4,7 +4,7 @@ export const compareProduct = z.object({
   id: z.number().min(1).int(),
   title: z.string().trim().min(1),
   price: z.number().multipleOf(0.01),
-  stock: z.number().min(1).int().nonnegative(),
+  stock: z.number().int().nonnegative(),
 });
 
 export type compareProductData = z.infer<typeof compareProduct>;
