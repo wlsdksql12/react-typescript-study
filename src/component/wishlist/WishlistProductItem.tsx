@@ -19,7 +19,6 @@ export const WishlistProductItem = memo(function WishlistProductItem({
     state.wishlist.includes(prev.id),
   );
 
-  console.log(`${prev.id} 리렌더링`);
   return (
     <div className="flex justify-between items-center py-3 border-t">
       <div className="flex gap-2.5">

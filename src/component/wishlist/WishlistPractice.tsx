@@ -10,11 +10,6 @@ export default function WishlistPractice() {
   const wishlist = useWishlistStore((state) => state.wishlist);
   const [checkMenu, setCheckMenu] = useState(1);
 
-  console.log(
-    products.data?.products.filter((prev) =>
-      wishlist.find((item) => item === prev.id),
-    ),
-  );
   return (
     <div className="border box-border rounded-md w-full max-w-3xl p-4">
       <div className="border-b">
@@ -54,11 +49,12 @@ export default function WishlistPractice() {
         </p>
       ) : products.isError ? (
         <div className="flex justify-center items-center flex-col">
-          <p className="text-red-500">상품을 불러오지 못했습니다.</p>
+          <p className="text-red-500">{products.error.message}</p>
           <button
             type="button"
             onClick={() => products.refetch()}
             className="border box-border rounded-md p-2 bg-[#13473F] text-white enabled:hover:cursor-pointer enabled:hover:bg-[#0B5D4E] enabled:active:translate-y-0.5"
+            disabled={products.isFetching}
           >
             다시 시도
           </button>
