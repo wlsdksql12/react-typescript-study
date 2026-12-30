@@ -14,13 +14,13 @@ export const useCompareStore = create<CompareStore>()(
       productIds: [],
 
       addRemoveProductIds: (id: number) => {
-        if (get().productIds.length >= MAX_COMPARE_COUNT) return;
-
         if (get().productIds.includes(id)) {
           return set(() => ({
             productIds: get().productIds.filter((prev) => prev !== id),
           }));
         }
+
+        if (get().productIds.length >= MAX_COMPARE_COUNT) return;
 
         return set((state) => ({
           productIds: [...state.productIds, id],
@@ -37,7 +37,7 @@ export const useCompareStore = create<CompareStore>()(
     {
       name: "study-compare",
       partialize: (state) => ({
-        prductIds: state.productIds,
+        productIds: state.productIds,
       }),
     },
   ),
